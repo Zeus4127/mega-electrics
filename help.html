@@ -48,7 +48,7 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 40px;text-align:center}
     ["Website pages", async function () { if (inApp) return ["ok", "Pages are stored inside the app"]; var bad = [];
       for (var i = 0; i < FILES.length; i++) { try { var r = await get(FILES[i]); if (!r.ok) bad.push(FILES[i]); } catch (e) { bad.push(FILES[i]); } }
       if (bad.length) throw "Could not load: " + bad.join(", "); return ["ok", FILES.length + " key pages loaded"]; }],
-    ["Old saved copies", async function () { var n = 0; if (window.caches) { var ks = await caches.keys(); for (var i = 0; i < ks.length; i++) { await caches.delete(ks[i]); n++; } }
+    ["Old saved copies", async function () { var n = 0; if (window.caches) { var ks = await caches.keys(); for (var i = 0; i < ks.length; i++) { if (ks[i].indexOf("mega-electrics-") !== 0) continue; await caches.delete(ks[i]); n++; } }
       if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) { var rs = await navigator.serviceWorker.getRegistrations(); for (var j = 0; j < rs.length; j++) { try { await rs[j].update(); } catch (e) {} } }
       return n ? ["fix", "Cleared " + n + " old saved " + (n > 1 ? "copies" : "copy")] : ["ok", "Nothing old was saved"]; }],
     ["Saved settings", async function () { var n = 0; try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (KEEP.indexOf(k) < 0) { localStorage.removeItem(k); n++; } } n += sessionStorage.length; sessionStorage.clear(); } catch (e) { return ["ok", "This browser does not save settings"]; }
