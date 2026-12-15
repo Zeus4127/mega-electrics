@@ -203,6 +203,23 @@ body.guiding main{padding-bottom:230px}body.guiding .toast{bottom:auto;top:16px;
       msg: "Sports field lighting, four fields, 200 lux. Budget pricing wanted for next year's capital plan.", ai: "Sports field lighting for four fields. Budget price only, not urgent.", urg: "This week" },
     { id: 8, ref: "ME-24174", name: "SEO Expert", c: "", email: "rank1@example.com", ph: "", kind: "General", st: "", status: "Held as spam", h: 5, s: "fac", msg: "We can get your website to page 1 of Google guaranteed!!! Reply for prices." }
   ];
+  /* enquiry-loop: this device's own website form requests, newest first (see enquiry-loop.js) */
+  SEC.web = "From the website";
+  var MINE = 0, PAGE = { "index.html": "home page", "qld.html": "Queensland page", "nsw.html": "New South Wales page", "vic.html": "Victoria page" };
+  (function () {
+    var mine = []; try { mine = JSON.parse(localStorage.getItem("mega_enq") || "[]"); } catch (e) {}
+    if (!Array.isArray(mine)) mine = [];
+    mine.slice(0, 20).reverse().forEach(function (r) {
+      if (!r || !r.ref) return;
+      var bits = [r.topic, r.service, r.branch && ("nearest branch " + r.branch), r.when, r.site && ("site: " + r.site)].filter(Boolean).join(" · ");
+      ENQ.unshift({ ref: r.ref, name: r.name || "No name given", c: r.company || "", email: r.email || "No email given", ph: r.phone || "",
+        kind: (r.kind || "Request") + " (your test)", st: r.st || "", status: "New", urgent: r.urgent ? 1 : 0, s: "web",
+        h: Math.max(0, (Date.now() - (r.at || Date.now())) / 3600000),
+        msg: "Sent from the website on this device (" + (PAGE[r.page] || "home page") + ", by " + (r.via || "email") + "). " + (bits ? bits + ". " : "") + (r.msg || "") });
+      MINE++;
+    });
+    ENQ.forEach(function (e, i) { e.id = i + 1; });
+  })();
   var PEOPLE = [
     { n: "A. Rahimi", r: "Project manager", st: "QLD", at: "J-2611", hrs: 46, t: [["HV switching", 210], ["First aid and LVR", 44]] },
     { n: "B. Tanaka", r: "HV cable jointer", st: "QLD", at: "J-2572", hrs: 52, t: [["Cable jointer 132 kV", 380], ["Confined space", 12], ["Working at heights", 160]] },
@@ -447,8 +464,150 @@ body.guiding main{padding-bottom:230px}body.guiding .toast{bottom:auto;top:16px;
       '<div class="chips" style="margin-top:14px"><button class="bt pr" data-act="say:Board report exported">Export board report</button><button class="bt" data-act="say:Spreadsheet exported">Export to spreadsheet</button></div>';
   };
   V.web = function () {
-    return '<div class="g g2"><div class="card"><h2>What people look at<small>last 7 days, no cookies</small></h2>' + barsH(WEB) + '</div><div class="card"><h2>Where enquiries come from</h2>' + donut([["Website form", 31], ["App", 12], ["Phone logged by staff", 9]]) + '<p class="note">Counted without cookies or personal details.</p></div></div>';
-  };
+    return '<div class="g g2"><div class="card"><h2>What people look at<small>last 7 days, visitors who accepted cookies</small></h2>' + barsH(WEB) + '</div><div class="card"><h2>Where enquiries come from</h2>' + donut([["Website form", 31], ["App", 12], ["Phone logged by staff", 9]]) + '<p class="note">Counted only for visitors who accept cookies, with no personal details.</p></div></div>';
+  };  /* trust-and-stats: the Website and app screen gains visitor stats, a heat map viewer and the newsletter list.
+     Sample numbers are made up (like the rest of this console). "This device" numbers are real: they come from
+     the visits on this device after Accept on the cookie banner (mega-trust.js). */
+  (function () {
+    function rd(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+    function wr(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function dur(ms) { var s = Math.round(ms / 1000); return s < 15 ? "under 15 s" : s < 60 ? s + " s" : Math.floor(s / 60) + " min " + (s % 60) + " s"; }
+    function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+    function stamp(t) { return new Date(t).toLocaleString("en-AU", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); }
+    var ALL_PAGES = [["about.html", "About Mega Electrics"], ["capability.html", "Capability Statement"], ["cookies.html", "Cookies"], ["index.html", "Home"], ["map3d.html", "Mega Electrics: projects map"], ["nsw.html", "HV & Industrial Electricians Sydney"], ["privacy.html", "Privacy"], ["project-airport-link.html", "Airport Link"], ["project-aplng-miles.html", "APLNG Miles"], ["project-aquatic-engineering.html", "Aquatic Engineering"], ["project-bulk-bitumen-storage-facility.html", "Bulk Bitumen Storage Facility"], ["project-centennial-coal.html", "Centennial Coal"], ["project-child-care-centre-builds.html", "Child care centre builds"], ["project-clem-7-tunnel.html", "Clem 7 Tunnel"], ["project-distribution-centre-maintenance.html", "Distribution Centre Maintenance"], ["project-earth-grids-and-hv-works.html", "Earth Grids & HV Works"], ["project-electrical-and-data-upgrade.html", "Electrical & Data Upgrade"], ["project-hv-and-fibre-jointing.html", "HV & Fibre Jointing"], ["project-legacy-way.html", "Legacy Way"], ["project-m2-tunnel.html", "M2 Tunnel"], ["project-maintenance-and-standby.html", "Maintenance & Standby"], ["project-melbourne-metro-precast-facility.html", "Melbourne Metro Precast Facility"], ["project-melbourne-metro-tunnel.html", "Melbourne Metro Tunnel"], ["project-mobile-conveying-services.html", "Mobile Conveying Services"], ["project-monash-freeway-upgrade.html", "Monash Freeway upgrade"], ["project-northconnex.html", "NorthConnex"], ["project-port-of-brisbane-berths-7-and-8.html", "Port of Brisbane, Berths 7 & 8"], ["project-quarry-and-concrete-plant-upgrades.html", "Quarry & Concrete Plant Upgrades"], ["project-rand-transport.html", "Rand Transport"], ["project-solar-farm-projects.html", "Solar Farm Projects"], ["project-sydney-metro.html", "Sydney Metro"], ["project-tunnelling-equipment-program.html", "Tunnelling Equipment Program"], ["project-tunnelling-high-voltage-works.html", "Tunnelling high-voltage works"], ["project-westconnex-m4-east.html", "WestConnex M4 East"], ["project-westconnex-new-m5.html", "WestConnex New M5"], ["project-westconnex-stage-3a.html", "WestConnex Stage 3A"], ["project-westconnex-stage-3b.html", "WestConnex Stage 3B"], ["qld.html", "HV & Industrial Electricians Brisbane, Gold Coast"], ["sector-commercial-data-and-communications.html", "Commercial, data and communications sector"], ["sector-councils-and-roads.html", "Councils and roads sector"], ["sector-hazardous-areas-and-instrumentation.html", "Hazardous areas and instrumentation sector"], ["sector-manufacturing-and-factories.html", "Manufacturing and factories sector"], ["sector-mining.html", "Mining sector"], ["sector-oil-and-gas.html", "Oil and gas sector"], ["sector-overseas.html", "Overseas sector"], ["sector-ports.html", "Ports sector"], ["sector-quarries-and-concrete.html", "Quarries and concrete sector"], ["sector-rail.html", "Rail sector"], ["sector-solar-and-energy.html", "Solar and energy sector"], ["sector-tunnelling.html", "Tunnelling sector"], ["sector-warehousing-and-distribution.html", "Warehousing and distribution sector"], ["sector-water-and-sewer.html", "Water and sewer sector"], ["service-cable-handling.html", "Cable handling"], ["service-commercial.html", "Commercial"], ["service-fibre-optics-and-data.html", "Fibre optics and data"], ["service-high-voltage.html", "High voltage"], ["service-industrial.html", "Industrial"], ["service-maintenance-and-24-7-breakdowns.html", "Maintenance and 24/7 breakdowns"], ["service-switchboards-and-control.html", "Switchboards and control"], ["service-tunnelling-and-infrastructure.html", "Tunnelling and infrastructure"], ["vic.html", "HV & Industrial Electricians Melbourne"]];
+    var NAMES = { "index.html": "Home", "qld.html": "Queensland", "nsw.html": "New South Wales", "vic.html": "Victoria", "about.html": "About" };
+    ALL_PAGES.forEach(function (p) { if (!NAMES[p[0]]) NAMES[p[0]] = p[1]; });
+    function pname(p) { return NAMES[p] || p.replace(/\.html$/, "").replace(/^(service|sector|project)-/, "").replace(/-/g, " ").replace(/^./, function (c) { return c.toUpperCase(); }); }
+    var SAMPLE_NL = [["Priya Natarajan", "priya@riverside-tunnel.example.com", "Ticked the box on the quote form", 30], ["Hannah Lowe", "hannah@wslp.example.com", "Footer sign-up form", 75], ["Marco Ricci", "marco.ricci@example.com", "Footer sign-up form", 140]];
+    var HM = { page: "index.html", size: innerWidth < 600 ? "phone" : innerWidth < 1200 ? "laptop" : "wide" };
+    var armed = -1;   // newsletter row waiting for the second tap to confirm unsubscribe
+    if (!document.getElementById("twCss")) {
+      var css = document.createElement("style"); css.id = "twCss";
+      css.textContent =
+        ".tw-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}" +
+        ".tw-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}" +
+        ".tw-bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0;font-size:14px}" +
+        ".tw-bar i{display:block;height:12px;border-radius:6px;background:#fa842d}.tw-bar b{text-align:right}" +
+        ".tw-t{width:100%;border-collapse:collapse;font-size:14px}.tw-t th,.tw-t td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line,#dde2ec);vertical-align:top}" +
+        ".tw-t th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.75}" +
+        ".tw-nl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr);gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--line,#dde2ec);font-size:14px}" +
+        ".tw-nl.hd{font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.75;padding-top:0}" +
+        ".tw-nl .em{overflow-wrap:anywhere}.tw-nl.off{opacity:.62}.tw-nl .bt{margin-top:6px}" +
+        ".tw-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.tw-chips select{min-height:44px;font-size:16px}" +
+        ".tw-chips .bt,.tw-b{min-height:44px}.tw-chips label{max-width:100%}.tw-chips select{max-width:100%;min-width:0;border-radius:999px;padding:0 14px;border:1px solid var(--line,#cfd6e4);background:var(--card,#fff);color:inherit}" +
+        "@media(max-width:700px){.tw-k,.tw-2{grid-template-columns:1fr}.tw-nl{grid-template-columns:1fr}.tw-nl.hd{display:none}" +
+        ".tw-nl [data-l]::before{content:attr(data-l) \": \";font-weight:600;opacity:.7}}" +
+        "@media(max-width:1100px){.tw-t .sc{display:none}}";
+      document.head.appendChild(css);
+    }
+    var orig = V.web;
+    V.web = function () {
+      var c = rd("mega_consent", null), st = rd("mega_stats", { views: [], clicks: [] }), nl = rd("mega_nl", []), gone = rd("mega_nl_unsub", []);
+      if (!Array.isArray(nl)) nl = []; if (!Array.isArray(gone)) gone = [];
+      var views = Array.isArray(st.views) ? st.views : [], clicks = Array.isArray(st.clicks) ? st.clicks : [];
+      var k = function (label, big, sub) { return '<div class="card kpi"><small>' + label + "</small><b>" + big + "</b><span>" + sub + "</span></div>"; };
+      var o = '<p class="sm" style="margin:0 0 12px">Last 7 days. Sample data, made up to show the screen. Real numbers come from Microsoft Clarity and Cloudflare once Mega switches them on.</p>' +
+        '<div class="tw-k">' + k("Visitors", "1,284", "sample") + k("Time on site", "2 min 41 s", "average, sample") + k("Pages per visit", "3.2", "sample") + "</div>" +
+        '<div class="tw-2"><div class="card"><h2>Where visitors are<small>state or country, sample</small></h2>' +
+        [["Queensland", 46], ["New South Wales", 28], ["Victoria", 17], ["Other states", 5], ["Overseas", 4]].map(function (r) {
+          return '<div class="tw-bar"><span>' + r[0] + '</span><span><i style="width:' + (r[1] / 46 * 100) + '%"></i></span><b>' + r[1] + "%</b></div>"; }).join("") +
+        '<p class="note">Counted from the visitor\'s region only, never their address. Shown only for visitors who accept the cookie banner.</p></div>';
+      /* this device, real */
+      var by = {}; views.forEach(function (v) { var b = by[v.page] = by[v.page] || { n: 0, ms: 0, depth: 0 }; b.n++; b.ms += v.ms || 0; b.depth = Math.max(b.depth, v.depth || 0); });
+      var rows = Object.keys(by).sort(function (a, b) { return by[b].ms - by[a].ms; }).map(function (p) { return "<tr><td><b>" + esc(pname(p)) + "</b></td><td>" + by[p].n + "</td><td>" + dur(by[p].ms) + '</td><td class="sc">' + by[p].depth + "%</td></tr>"; });
+      var last = views[views.length - 1];
+      o += '<div class="card"><h2>Your visits on this device<small>real, not sample</small></h2>' +
+        (c && c.analytics
+          ? '<p class="sm" style="margin:0 0 8px">Visitor stats accepted ' + stamp(c.at) + ". " + plural(views.length, "page view", "page views") + ", " + dur(views.reduce(function (n, v) { return n + (v.ms || 0); }, 0)) + " on the site" + (last ? ", region: " + esc(last.region) + " (" + esc(last.country) + ", from the device's time zone)" : "") + ".</p>" +
+            '<table class="tw-t"><tr><th>Page</th><th>Views</th><th>Time</th><th class="sc">Scrolled</th></tr>' + rows.join("") + "</table>"
+          : '<p class="sm">Nothing recorded. ' + (c ? "You chose \"Only what's needed\" on the cookie banner." : "Accept visitor stats on the cookie banner of any page, look around the site, then come back here.") + "</p>") +
+        "</div></div>";
+      /* heat map */
+      var pages = {}; ALL_PAGES.forEach(function (p) { pages[p[0]] = 1; }); clicks.forEach(function (x) { pages[x.page] = 1; });
+      var mine = clicks.filter(function (x) { return x.page === HM.page && x.size === HM.size; });
+      o += '<div class="card" style="margin-bottom:14px"><h2>Heat map<small>where people tap on each page</small></h2>' +
+        '<div class="tw-chips"><label class="sm" style="display:flex;gap:6px;align-items:center">Page <select data-hm="page" aria-label="Page">' + Object.keys(pages).sort(function (a, b) { return pname(a).localeCompare(pname(b)); }).map(function (p) { return '<option value="' + esc(p) + '"' + (p === HM.page ? " selected" : "") + ">" + esc(pname(p)) + "</option>"; }).join("") + "</select></label>" +
+        ["phone", "laptop", "wide"].map(function (s) { return '<button class="bt' + (HM.size === s ? " on" : "") + '" data-hm="size:' + s + '">' + s.charAt(0).toUpperCase() + s.slice(1) + "</button>"; }).join("") + "</div>" +
+        '<p class="sm" style="margin:0 0 8px">' + (mine.length ? plural(mine.length, "tap", "taps") + " from your visits on this device at " + HM.size + " size (real). Red = most taps." : "Sample taps, made up to show how it looks: no taps from this device on this page at " + HM.size + " size yet. With real visitors, Microsoft Clarity fills this in for every page.") + "</p>" +
+        '<div class="hm-box" id="hmBox" data-page="' + esc(HM.page) + '" data-size="' + HM.size + '" data-real="' + (mine.length ? 1 : 0) + '"></div></div>';
+      /* newsletter: the consent record, with unsubscribes kept as a do-not-email list */
+      var row = function (who, em, how, when, extra, cls) { return '<div class="tw-nl' + (cls || "") + '"><div>' + who + '<br><span class="sm em">' + em + "</span>" + (extra || "") + '</div><div data-l="How they agreed">' + how + '</div><div data-l="When">' + when + "</div></div>"; };
+      var nlRows = nl.map(function (x, i) {
+          return row("<b>" + esc(x.name || "No name given") + "</b> " + pill("Your test", "or"), esc(x.email), esc(x.how) + '<br><span class="sm">' + esc(pname(x.page || "")) + "</span>", stamp(x.at),
+            '<br><button class="bt tw-b" data-hm="unsub:' + i + '">' + (armed === i ? "Tap again to unsubscribe" : "Unsubscribe") + "</button>");
+        })
+        .concat(SAMPLE_NL.map(function (x) { return row("<b>" + esc(x[0]) + "</b> " + pill("Sample", ""), esc(x[1]), esc(x[2]), ago(x[3])); }))
+        .concat(gone.map(function (x) { return row("<b>" + esc(x.name || "No name given") + "</b> " + pill("Unsubscribed", ""), esc(x.email), "Unsubscribed " + stamp(x.off) + '<br><span class="sm">Agreed ' + stamp(x.at) + ", " + esc(x.how) + "</span>", "Do not email", "", " off"); }));
+      o += '<div class="card" style="margin-bottom:14px"><h2>Newsletter list<small>' + plural(nl.length + SAMPLE_NL.length, "person", "people") + (gone.length ? ", " + gone.length + " unsubscribed" : "") + "</small></h2>" +
+        row("Who", "", "How they agreed", "When", "", " hd") + nlRows.join("") +
+        '<p class="note">Each row is the consent record: who agreed, when, and how. People who tick the box on the quote form are added too. Unsubscribes stay on a do-not-email list with the date, and must be done within 5 working days.</p>' +
+        '<p><button class="bt tw-b" data-hm="csv">Download the list (CSV)</button></p></div>';
+      setTimeout(drawHeat, 0);
+      return o + orig();
+    };
+    function samplePts(doc, W) {        // made-up taps on the page's real buttons and links, so the empty state shows what to expect
+      var els = [].slice.call(doc.querySelectorAll("header a, nav a, .btn, button, a.cta, .statebar a, footer a")).filter(function (e) { var r = e.getBoundingClientRect(); return r.width > 8 && r.height > 8; }).slice(0, 40);
+      var pts = [], seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+      els.forEach(function (e, i) {
+        var r = e.getBoundingClientRect(), n = Math.max(1, Math.round(14 / (1 + i * 0.35)));
+        for (var j = 0; j < n; j++) pts.push({ x: (r.left + r.width * (0.3 + 0.4 * rnd())) / W, y: r.top + r.height * (0.3 + 0.4 * rnd()) });
+      });
+      return pts;
+    }
+    function drawHeat() {
+      var box = document.getElementById("hmBox"); if (!box) return;
+      var W = { phone: 390, laptop: 1000, wide: 1600 }[box.dataset.size], page = box.dataset.page, size = box.dataset.size;
+      var avail = Math.max(260, box.clientWidth), sc = Math.min(1, avail / W);
+      box.innerHTML = '<div class="hm-in" style="position:relative;width:' + W + "px;transform:scale(" + sc + ');transform-origin:0 0"><iframe title="Page preview for the heat map" src="' + esc(page) + '" style="width:' + W + 'px;height:900px;border:0;display:block;pointer-events:none" loading="lazy"></iframe><canvas style="position:absolute;inset:0;pointer-events:none"></canvas></div>';
+      var fr = box.querySelector("iframe"), cv = box.querySelector("canvas"), inner = box.querySelector(".hm-in");
+      box.style.height = Math.round(900 * sc) + "px";
+      fr.addEventListener("load", function () {
+        setTimeout(function () {
+          var h = 900, doc = null; try { doc = fr.contentDocument; h = Math.min(9000, doc.documentElement.scrollHeight); } catch (e) {}
+          fr.style.height = h + "px"; box.style.height = Math.min(Math.round(h * sc), 700) + "px";
+          cv.width = W; cv.height = h; cv.style.width = W + "px"; cv.style.height = h + "px";
+          var g = cv.getContext("2d"), st = rd("mega_stats", { clicks: [] }), pts = (st.clicks || []).filter(function (x) { return x.page === page && x.size === size; });
+          if (!pts.length && doc) pts = samplePts(doc, W);
+          if (!pts.length) return;
+          var R = size === "phone" ? 18 : 28, acc = document.createElement("canvas"); acc.width = W; acc.height = h; var a = acc.getContext("2d");
+          pts.forEach(function (p) { var x = p.x * W, y = p.y, gr = a.createRadialGradient(x, y, 0, x, y, R); gr.addColorStop(0, "rgba(0,0,0,0.4)"); gr.addColorStop(1, "rgba(0,0,0,0)"); a.fillStyle = gr; a.fillRect(x - R, y - R, 2 * R, 2 * R); });
+          var img = a.getImageData(0, 0, W, h), d = img.data;
+          for (var i = 0; i < d.length; i += 4) {        // alpha -> colour ramp (yellow, orange, red): reads on sky, photos and navy alike
+            var v = d[i + 3] / 255; if (!v) continue;
+            var t = Math.min(1, v * 1.5), col = t < 0.34 ? [255, 214, 0] : t < 0.67 ? [250, 132, 45] : [205, 25, 25];
+            d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = Math.round(Math.min(size === "phone" ? 0.7 : 0.85, 0.4 + t * 0.5) * 255);
+          }
+          g.putImageData(img, 0, 0);
+        }, 1200);
+      });
+      box.style.overflow = "auto"; box.style.border = "1px solid var(--line)"; box.style.borderRadius = "12px"; box.style.background = "#fff";
+      inner.style.height = "0";
+      if (sc === 1) inner.style.margin = "0 auto";   // a phone-size page in a wide card sits in the middle
+    }
+    document.addEventListener("change", function (e) { if (e.target && e.target.dataset && e.target.dataset.hm === "page") { HM.page = e.target.value; show(); } });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-hm]"); if (!b || b.tagName === "SELECT") return;
+      var a = b.dataset.hm.split(":");
+      if (a[0] === "size") { HM.size = a[1]; show(); }
+      else if (a[0] === "unsub") {
+        var i = Number(a[1]);
+        if (armed !== i) { armed = i; show(); return; }       // first tap asks, second tap does it
+        armed = -1;
+        var l = rd("mega_nl", []), off = l.splice(i, 1)[0];
+        if (off) { var g2 = rd("mega_nl_unsub", []); if (!Array.isArray(g2)) g2 = []; off.off = Date.now(); g2.unshift(off); wr("mega_nl_unsub", g2.slice(0, 200)); }
+        wr("mega_nl", l); logIt("Unsubscribed " + (off ? off.email : "")); show(); toast("Unsubscribed. Kept on the do-not-email list with today's date");
+      }
+      else if (a[0] === "csv") {
+        var l2 = rd("mega_nl", []), g3 = rd("mega_nl_unsub", []), q = function (s) { return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; };
+        var iso = function (t) { return t ? new Date(t).toISOString() : ""; };
+        var csv = ["Name,Email,Status,How they agreed,Page,Agreed,Unsubscribed"]
+          .concat(l2.map(function (x) { return [x.name, x.email, "Subscribed", x.how, x.page, iso(x.at), ""].map(q).join(","); }))
+          .concat(g3.map(function (x) { return [x.name, x.email, "Unsubscribed - do not email", x.how, x.page, iso(x.at), iso(x.off)].map(q).join(","); })).join("\r\n");
+        var u = document.createElement("a"); u.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); u.download = "mega-newsletter-list.csv"; document.body.appendChild(u); u.click(); setTimeout(function () { URL.revokeObjectURL(u.href); u.remove(); }, 800);
+        toast(l2.length || g3.length ? "List downloaded (your test sign-ups and unsubscribes; samples are left out)" : "No real sign-ups on this device yet");
+      }
+    });
+  })();
   V.settings = function () {
     var T = [["routes", "Where emails go"], ["staff", "Staff and roles"], ["access", "Who can see what"], ["opts", "Options"], ["log", "Activity log"]], body;
     if (S.set === "routes") body = table(["Type of enquiry", "Goes to"], ROUTES.map(function (r) { return "<tr><td><b>" + r[0] + "</b></td><td>" + esc(r[1]) + "</td></tr>"; }));
@@ -667,5 +826,16 @@ body.guiding main{padding-bottom:230px}body.guiding .toast{bottom:auto;top:16px;
   function rvChange(e) { var k = e.target.dataset && e.target.dataset.rv; if (!k) return; RV[k] = e.target.type === "checkbox" ? (e.target.checked ? 1 : 0) : e.target.value; saveRV(); var o = $("#rvout"); if (o) o.value = rvText(); }
   document.addEventListener("change", rvChange); document.addEventListener("input", rvChange);
   show(); gate(1);
+  /* enquiry-loop: opened from a form receipt (?from=form): go straight to the newest request from this device */
+  if (MINE && /[?&]from=form\b/.test(location.search)) {
+    $("#gate").classList.add("hide"); S.view = "enq"; S.enqF = "All"; S.enq = 1; show();
+    var card = document.querySelector("#view .split > .card");
+    if (card && matchMedia("(max-width:700px)").matches) {
+      var bar = document.querySelector("header.top");
+      window.scrollTo(0, card.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 10);
+    }
+    toast("Your request, as Mega's team would see it (preview)");
+  }
+  if (MINE) { var demoBar = document.querySelector(".demo"); if (demoBar) demoBar.firstChild.textContent = demoBar.firstChild.textContent.replace("Nothing is saved or sent.", "Only your own test requests from this device are kept, at the top of Enquiries."); }
 })();
 </script><script id="pvjs">if(window.App)document.documentElement.classList.add("in-app");</script></body></html>

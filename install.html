@@ -49,4 +49,4 @@ function done(b,s){b.textContent=s;setTimeout(function(){b.textContent=b.id==='c
 document.getElementById('copy').onclick=function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){done(b,'Copied')});};
 document.getElementById('share').onclick=function(){var b=this;if(window.App&&App.share){App.share(t+': '+u);return}
 if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){done(b,'Link copied')});};})();</script>
-<script id="pvjs">if(window.App)document.documentElement.classList.add("in-app");</script></body></html>
+<script id="pvjs">if(window.App)document.documentElement.classList.add("in-app");</script><script src="mega-trust.js" defer></script></body></html>

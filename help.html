@@ -40,7 +40,7 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 40px;text-align:center}
 </main><footer>Mega Electrics &middot; Help and fix</footer>
 <script>
 (function () {
-  var FILES = ["index.html", "qld.html", "nsw.html", "vic.html", "data/items.js", "capability.html"], KEEP = ["mega-handover-v2", "mega-console-review", "mega-needs-v1"], res = [], ver = "";
+  var FILES = ["index.html", "qld.html", "nsw.html", "vic.html", "data/items.js", "capability.html"], KEEP = ["mega-handover-v2", "mega-console-review", "mega-needs-v1", "mega_consent", "mega_nl", "mega_nl_unsub"], res = [], ver = "";
   var $ = function (i) { return document.getElementById(i); }, inApp = !!window.App || location.protocol === "file:";
   function get(u) { return fetch(u + (u.indexOf("?") < 0 ? "?" : "&") + "check=" + Date.now(), { cache: "no-store" }); }
   var STEPS = [
@@ -82,4 +82,4 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 40px;text-align:center}
   $("copy").addEventListener("click", function () { copy(function () { $("msg").textContent = "Copied. Paste it into a message."; }); });
   draw(-1);
 })();
-</script><script id="pvjs">if(window.App)document.documentElement.classList.add("in-app");</script></body></html>
+</script><script id="pvjs">if(window.App)document.documentElement.classList.add("in-app");</script><script src="mega-trust.js" defer></script></body></html>
