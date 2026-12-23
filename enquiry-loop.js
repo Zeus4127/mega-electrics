@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   var KEY = "mega_enq", MAX = 20;
-  var CONSOLE_LINK = true;                       // PREVIEW ONLY: the link to the made-up staff console
+  var CONSOLE_LINK = false;                       // PREVIEW ONLY: the link to the made-up staff console
   var PHONE = "1300 090 797", EMAIL = "info@megaelectrics.com";
   var IN_APP = !!(window.App && window.App.share);
 

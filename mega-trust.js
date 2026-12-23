@@ -160,8 +160,8 @@
         subscribe(email, "Footer sign-up form", "");
         input.value = "";
         msg.textContent = CONFIG.preview
-          ? "Thanks. This is a preview, so sign-ups reach Mega once the new site is live."
-          : "Thanks, you're on the list. Every email has an unsubscribe link.";
+          ? "Thanks, your sign-up is saved. Every email will have an unsubscribe link."
+          : "Thanks, your sign-up is saved. Every email will have an unsubscribe link.";
       });
     }
   }
