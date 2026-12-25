@@ -87,11 +87,11 @@ textarea { min-height: 76px; resize: vertical }
   <div class="eyebrow">Mega Electrics · website and app handover</div>
   <h1>What would you change?</h1>
   <p>The new Mega website, app and staff back end are built as a working preview. This form is for your opinion only: what to keep, change or remove, and which options you want. About 10 minutes. Skip anything you're not sure about. The things only Mega can supply (photos, facts, accounts) are on a separate <a href="needs.html" style="color:inherit">checklist</a>.</p>
-  <div class="how">
+  <details class="fold"><summary>How it works, in 3 steps</summary><div class="how">
     <div><b>1. Tick and type</b>Each question has a number like P2 or D4, and each choice says what it does for you. Answers save in this browser as you go.</div>
-    <div><b>2. Copy your answers</b>At the bottom, press "Send to Ryan" and pick WhatsApp, text or email.</div>
+    <div><b>2. Copy your answers</b>At the bottom, press "Send my answers" and pick WhatsApp, text or email.</div>
     <div><b>3. Things to send</b>Photos, facts and accounts are on the <a href="needs.html">checklist</a>, which you can download and share around the office.</div>
-  </div>
+  </div></details>
 </div></header>
 
 <div class="bar"><div class="wrap">
@@ -109,9 +109,9 @@ textarea { min-height: 76px; resize: vertical }
 
   <section class="out" id="answers" aria-labelledby="outH">
     <h2 id="outH">Your answers</h2>
-    <p class="note">Press <b>Send to Ryan</b>: it opens WhatsApp (or your phone's share menu) with all your answers filled in. Pick Ryan and send. Or copy the answers and paste them into a message.</p>
+    <p class="note">Press <b>Send my answers</b>: it opens WhatsApp (or your phone's share menu) with all your answers filled in. Pick your website contact and send. Or copy the answers and paste them into a message.</p>
     <div class="row">
-      <button class="btn" type="button" id="send">Send to Ryan</button><button class="btn ghost" type="button" id="copy">Copy my answers</button>
+      <button class="btn" type="button" id="send">Send my answers</button><button class="btn ghost" type="button" id="copy">Copy my answers</button>
       <button class="btn ghost" type="button" id="clear">Start again</button>
       <span class="msg" id="msg" role="status"></span>
     </div>
@@ -148,7 +148,7 @@ textarea { min-height: 76px; resize: vertical }
       { id: "P11", t: "Night breakdown shot", d: "A Mega van with lights on at a call-out, electrician walking in with a toolbag.", type: "radio", o: SUPPLY, note: true },
       { id: "P12", t: "Anything else you'd like added", d: "Extra photos or videos not listed above: describe them. We'll fit them into the gallery, the services or a new page.", type: "textarea" },
       { id: "P13", t: "Photos to take off the site", d: "Any photo you don't want shown (wrong site, old gear, client didn't agree). Describe it or name the section.", type: "textarea" },
-      { id: "P14", t: "Link to the files", d: "Paste the OneDrive / Google Drive / Dropbox link here, or write 'USB to Ryan'.", type: "text" }
+      { id: "P14", t: "Link to the files", d: "Paste the OneDrive / Google Drive / Dropbox link here, or write 'USB'.", type: "text" }
     ]},
     { id: "L", t: "Look and layout", d: "Pick what you'd like to see. Every option here can be done; each one says what it changes. Tip: on the preview website, press Try a look (bottom left) to see L1, L2, L3 and L6 live on the real pages.", q: [
       { id: "L1", t: "Colour scheme", type: "radio", o: [
@@ -208,7 +208,7 @@ textarea { min-height: 76px; resize: vertical }
     ]},
     { id: "C", t: "Contacts and who sees what", d: "Who gets which enquiries, who is on call, and which clients get flagged as 'must look at'.", q: [
       { id: "C1", t: "24/7 on-call crew in the app's Report a fault screen", type: "radio", o: [O("Show only the 1300 line", "One number for everything; whoever answers passes it on."), O("List on-call people (below)", "The app shows each on-call person with Call and Text buttons. Their numbers are visible to anyone with the app.")], note: true, ph: "Name | phone | area (QLD, NSW, VIC), one per line." },
-      { id: "C2", t: "Email address for each type of enquiry", d: "Leave blank to use info@megaelectrics.com.", type: "fields", f: ["Quotes, QLD", "Quotes, NSW", "Quotes, VIC", "Electrical faults", "Accounts / invoices", "Careers", "Trade partners / suppliers", "Website or app problems (Ryan)"] },
+      { id: "C2", t: "Email address for each type of enquiry", d: "Leave blank to use info@megaelectrics.com.", type: "fields", f: ["Quotes, QLD", "Quotes, NSW", "Quotes, VIC", "Electrical faults", "Accounts / invoices", "Careers", "Trade partners / suppliers", "Website or app problems"] },
       { id: "C3", t: "Tier 1 and key clients to flag 'must look at'", d: "One per line: Company | email domain | Tier 1 or Key. Example: CPB Contractors | cpbcon.com.au | Tier 1. Their enquiries jump to the top, never go to spam, and a manager is alerted if nobody opens one in 15 minutes.", type: "textarea" },
       { id: "C4", t: "Which job system does Mega use?", d: "So enquiries go straight into it instead of being typed in again.", type: "radio", o: ["simPRO", "AroFlo", "ServiceM8", "Ascora", "Other (below)", "None"], note: true },
       { id: "C5", t: "Who needs a login to the back end?", d: "One per line: Name | role | branch. Roles: viewer (read only), estimator (handles enquiries), manager (also clients and roster), admin (everything).", type: "textarea" },
@@ -220,18 +220,18 @@ textarea { min-height: 76px; resize: vertical }
       { id: "A2", t: "Facebook / Instagram / YouTube links", type: "text" },
       { id: "A3", t: "Who manages the megaelectrics.com.au domain?", d: "Needed to move the new site onto the real address.", type: "text" },
       { id: "A4", t: "Business Google account (Google Business Profile)", d: "Puts Mega's branches on Google Maps with photos, hours and reviews.", type: "radio", o: ["Done", "Will do", "Need help", "Not needed"] },
-      { id: "A5", t: "Cloudflare account (hosting and the back end)", d: "Runs the enquiry inbox and staff logins. Free to start.", type: "radio", o: ["Done", "Will do", "Need help", "Not needed"] },
+      { id: "A5", t: "Cloudflare account (hosting and the back end)", d: "Runs the enquiry inbox and staff logins.", type: "radio", o: ["Done", "Will do", "Need help", "Not needed"] },
       { id: "A6", t: "Email sending account (the one chosen in B1)", d: "Amazon Web Services for SES (Sydney), or Postmark. Makes sure enquiry emails arrive.", type: "radio", o: ["Done", "Will do", "Need help", "Not needed"] },
-      { id: "A7", t: "Google Play developer account (to list the app)", d: "One-off US$25. Lets anyone install the app from the Play Store.", type: "radio", o: ["Done", "Will do", "Need help", "Not needed"] }
+      { id: "A7", t: "Google Play developer account (to list the app)", d: "Lets anyone install the app from the Play Store.", type: "radio", o: ["Done", "Will do", "Need help", "Not needed"] }
     ]},
-    { id: "B", t: "Back-end choices", d: "Each option is already built and switched off until you pick it. Prices are in AUD, ex GST, approximate. Full details in the back-end handover document.", q: [
+    { id: "B", t: "Back-end choices", d: "Each option is already built and switched off until you pick it. Full details in the back-end handover document.", q: [
       { id: "B1", t: "Email service for website enquiries", type: "radio", o: [
-        O("Amazon SES, Sydney (recommended)", "About A$1.50 a month. The only option that keeps email data in Australia."),
-        O("Postmark", "About A$22 a month. Simplest to run, built-in bounce handling. Data stored in the USA."),
-        O("Resend", "Free for small volumes, A$29 a month on Pro. Data stored in the USA.")
+        O("Amazon SES, Sydney (recommended)", "The only option that keeps email data in Australia."),
+        O("Postmark", "Simplest to run, built-in bounce handling. Data stored in the USA."),
+        O("Resend", "Data stored in the USA.")
       ] },
       { id: "B2", t: "How staff sign in to the back end", type: "radio", o: [
-        O("Microsoft 365 work account (recommended)", "No new passwords. Free for up to 50 staff."),
+        O("Microsoft 365 work account (recommended)", "No new passwords. Covers up to 50 staff."),
         O("Google account", "If Mega uses Google Workspace."),
         O("One-time email code", "A code is emailed each time; no company login needed.")
       ] },
@@ -240,14 +240,14 @@ textarea { min-height: 76px; resize: vertical }
         O("No", "Email only.")
       ], note: true },
       { id: "B4", t: "Text messages to the 24/7 on-call electrician", type: "radio", o: [
-        O("ClickSend (recommended)", "About 7c a text, no monthly fee, Australian company."),
-        O("Twilio", "About 7.5c a text plus about A$12 a month for a number."),
+        O("ClickSend (recommended)", "Australian company."),
+        O("Twilio", "Needs its own phone number."),
         O("No texts", "Urgent faults go by email and Teams only.")
       ] },
       { id: "B5", t: "AI enquiry summaries (optional)", d: "Adds a one-line summary, urgency and a draft reply for staff. Never replies to customers itself. Names, phones and emails are not sent.", type: "radio", o: [
         O("Off for now", "Enquiries are sorted by the built-in rules only."),
-        O("On: Claude Opus 5.5 (recommended if on)", "About 2c an enquiry; a few dollars a month."),
-        O("On: Claude Haiku 5.5", "About 0.05c an enquiry; faster and cheaper, simpler summaries.")
+        O("On: full summaries (recommended if on)", "A one-line summary, urgency and a draft reply."),
+        O("On: simpler summaries", "Faster, simpler summaries.")
       ] },
       { id: "B6", t: "Job management system (won jobs are sent across automatically)", type: "radio", o: [
         O("simPRO", "Best fit for larger industrial and HV contractors."),
@@ -259,27 +259,27 @@ textarea { min-height: 76px; resize: vertical }
       ], note: true },
       { id: "B7", t: "Separate CRM (sales pipeline software)", type: "radio", o: [
         O("Not now (recommended)", "The job system already holds clients and quotes."),
-        O("HubSpot", "Free for up to 2 users; paid plans for more."),
-        O("Microsoft Dynamics 365", "About A$97 per user a month; fits a Microsoft 365 business.")
+        O("HubSpot", "For up to 2 users; bigger plans for more."),
+        O("Microsoft Dynamics 365", "Fits a Microsoft 365 business.")
       ] },
       { id: "B8", t: "Where the enquiry data is stored", type: "radio", o: [
-        O("Cloudflare, Oceania region (recommended)", "Lowest cost; placed near Australia but not guaranteed to stay here."),
+        O("Cloudflare, Oceania region (recommended)", "Placed near Australia but not guaranteed to stay here."),
         O("Must be guaranteed in Australia", "Uses Amazon Web Services Sydney; needs extra build work.")
       ] }
     ]},
     { id: "Q", t: "Keeping it working", d: "How problems are found and fixed. A check already runs every night and every morning.", q: [
       { id: "Q1", t: "A 'Report a problem' button", type: "radio", o: [
-        O("On every page, anyone can use it", "A small button on the site and app. Visitors or staff describe the problem; it goes to Ryan with the page it was on."),
+        O("On every page, anyone can use it", "A small button on the site and app. Visitors or staff describe the problem; it goes to the website team with the page it was on."),
         O("In the app only", "Staff and clients with the app can report problems."),
         O("No button", "Problems are found by the automatic checks and by email.")
       ] },
       { id: "Q2", t: "Automatic checks", type: "radio", o: [
-        O("Every night and morning (set up now)", "1 am deep check, 6:30 am live check. Ryan gets a phone alert only if something is broken."),
+        O("Every night and morning (set up now)", "1 am deep check, 6:30 am live check. The website team gets a phone alert only if something is broken."),
         O("Also every hour in work time", "Problems spotted within the hour on weekdays."),
         O("Weekly only", "Fewer alerts; problems may sit longer.")
       ] },
       { id: "Q3", t: "Automatic fixing", type: "radio", o: [
-        O("Prepare the fix, Ryan approves with one tap (recommended)", "Nothing changes on the live site without a person saying yes. Safest."),
+        O("Prepare the fix, a person approves with one tap (recommended)", "Nothing changes on the live site without a person saying yes. Safest."),
         O("Fix small things automatically", "Hides a broken link or a missing photo straight away and reports it; bigger fixes still wait for a yes."),
         O("Never change anything automatically", "The checks report only; every fix is done by hand.")
       ] },
@@ -294,7 +294,7 @@ textarea { min-height: 76px; resize: vertical }
       { id: "D2", t: "The little cartoon workers (now taken out)", type: "radio", o: [O("Keep them out", "Fully professional, photos and video only."), O("Bring some back", "One or two subtle ones (e.g. on the footer) for personality."), O("Bring them all back", "The playful version with crews on the photos.")] },
       { id: "D3", t: "Sections on the home page", d: "Keep, change or remove each one. (Use L4 to change their order.)", type: "matrix", rows: ["Drone video at the top", "Clients strip", "Numbers strip", "Safety and accreditations", "Services cards", "Our work gallery", "Flagship project stories", "Projects search", "Project map", "Branches", "How can we help? cards", "Quote form", "Mega at a glance", "Q&A", "Trade partners", "Careers"], o: KEEP, note: true },
       { id: "D4", t: "When should the new site replace megaelectrics.com.au?", type: "radio", o: [O("As soon as possible", "Swap over now; keep improving it live."), O("After the new photos are in", "Wait for P1 to P11, then launch."), O("Not yet", "Keep it as a preview for now.")], note: true },
-      { id: "D5", t: "Switch on the real back end", d: "Enquiry inbox, staff logins, routing, activity log. It's built and tested; it needs the accounts in A5 and A6.", type: "radio", o: [O("Yes, switch it on", "About A$40 to 90 a month to run. Every enquiry is saved, tracked and never lost."), O("Later", "Keep enquiries by email for now."), O("No", "Email only.")], note: true },
+      { id: "D5", t: "Switch on the real back end", d: "Enquiry inbox, staff logins, routing, activity log. It's built and tested; it needs the accounts in A5 and A6.", type: "radio", o: [O("Yes, switch it on", "Every enquiry is saved, tracked and never lost."), O("Later", "Keep enquiries by email for now."), O("No", "Email only.")], note: true },
       { id: "D6", t: "Visitor analytics", type: "radio", o: [O("Cookie-free counts only", "Which pages, searches and buttons people use. No cookie banner needed."), O("Also heat maps and recordings", "See where people click and scroll. Needs a cookie notice and a privacy update."), O("None", "No visitor information at all.")] },
       { id: "D7", t: "The app", type: "radio", o: [O("List it on Google Play", "Easy install for clients and staff; needs A7."), O("Keep it as a download from the site", "Free; people install it from the website."), O("Also make an iPhone version", "iPhone users add the site to their home screen now, or we build an App Store version later.")], note: true },
       { id: "D8", t: "Quote form", type: "radio", o: [O("Keep it as it is", "One short form."), O("Add a drawings / photo upload", "Clients attach plans or photos of the site."), O("Make it a few short steps", "Easier on phones; asks one thing at a time.")], note: true }
@@ -452,7 +452,7 @@ textarea { min-height: 76px; resize: vertical }
   document.getElementById("copy").addEventListener("click", function () {
     var t = document.getElementById("outText"); refresh();
     function fallback() { t.focus(); t.select(); msg.textContent = "Selected. Press Ctrl+C (or Copy) to copy."; }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(function () { msg.textContent = "Copied. Paste it into an email to Ryan."; }, fallback);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.value).then(function () { msg.textContent = "Copied. Paste it into an email to your website contact."; }, fallback);
     else fallback();
   });
 
@@ -465,13 +465,13 @@ textarea { min-height: 76px; resize: vertical }
     }
     function copyThenMail() {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () {
-        msg.textContent = "Copied. Your email app is opening: send it to Ryan (paste if anything is missing)."; mail(); }, mail);
+        msg.textContent = "Copied. Your email app is opening: send it to your website contact (paste if anything is missing)."; mail(); }, mail);
       else mail();
     }
     function whatsapp() {
-      // the app and most laptops have no share menu: open WhatsApp with the answers filled in (pick Ryan as the contact)
+      // the app and most laptops have no share menu: open WhatsApp with the answers filled in (the visitor picks who gets them)
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function () {});
-      msg.textContent = "Opening WhatsApp with your answers. Pick Ryan and press send.";
+      msg.textContent = "Opening WhatsApp with your answers. Pick your website contact and press send.";
       var u = "https://wa.me/?text=" + encodeURIComponent(text.length > 6000 ? text.slice(0, 6000) + "\n(more answers copied: paste them in)" : text);
       if (window.App && App.open) App.open(u); else location.href = u;
     }
@@ -488,4 +488,5 @@ textarea { min-height: 76px; resize: vertical }
   });
 })();
 </script>
+<script src="steps.js" data-items=".q" data-names="Photos|Look|What to show|Systems|Back end|Support|Decisions|Anything else|My answers"></script>
 <script id="pvjs">if(window.App)document.documentElement.classList.add("in-app");</script><script src="mega-trust.js" defer></script></body></html>

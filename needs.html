@@ -52,25 +52,25 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 40px;text-align:center}
 <div class="prog"><b id="pt">0 of 0 done</b><div class="track"><i id="pb"></i></div></div>
 <button class="btn" id="csv" type="button">Download for Excel</button>
 <button class="btn line" id="prt" type="button">Print or save as PDF</button>
-<button class="btn line" id="cpy" type="button">Copy progress for Ryan</button>
+<button class="btn line" id="cpy" type="button">Copy my progress</button>
 </div></div>
 <main class="wrap">
-<div class="note"><b>Why this matters:</b> the preview is built only from what is on Mega's current website, so some parts are thinner than they should be. Photos are small copies, Careers is short, some company facts are blank, and project stories are missing dates and numbers. Nothing has been guessed. Each item below fills one of those gaps.</div>
-<div class="note"><b>How to send things:</b> photos, video and documents go by WhatsApp, email or a shared folder link to Ryan. Never send passwords: where an account is needed, Mega creates it in Mega's own name and adds access. Ticks on this page are saved on this device only.</div>
+<details class="note fold"><summary>Why this matters</summary><p>The preview is built only from what is on Mega's current website, so some parts are thinner than they should be. Photos are small copies, Careers is short, some company facts are blank, and project stories are missing dates and numbers. Nothing has been guessed. Each item below fills one of those gaps.</p></details>
+<details class="note fold"><summary>How to send things</summary><p>Photos, video and documents go by WhatsApp, email or a shared folder link to your website contact. Never send passwords: where an account is needed, Mega creates it in Mega's own name and adds access. Ticks on this page are saved on this device only.</p></details>
 <div id="list"></div>
 <section class="grp"><h2>What it costs to run<small>paid by Mega, to the provider</small></h2>
-<table><tr><th>Item</th><th>Cost</th></tr>
-<tr><td>Website hosting</td><td>free at this size</td></tr>
-<tr><td>Back end hosting (Cloudflare)</td><td>about A$7 a month</td></tr>
-<tr><td>Staff sign-in, up to 50 people</td><td>free</td></tr>
-<tr><td>Sending emails (Amazon, Sydney)</td><td>about A$1.50 a month</td></tr>
-<tr><td>Teams alerts</td><td>free with Microsoft 365</td></tr>
-<tr><td>AI summary of each enquiry (optional)</td><td>about 2 cents an enquiry</td></tr>
-<tr><td>Text messages to on-call staff (optional)</td><td>about 7 cents a text</td></tr>
-<tr><td>Google Play developer account</td><td>about A$36, once</td></tr>
-<tr><td>Apple developer account, only for an iPhone app</td><td>A$149 a year</td></tr>
+<table><tr><th>Item</th><th>How it is paid</th></tr>
+<tr><td>Website hosting</td><td>nothing to pay</td></tr>
+<tr><td>Back end hosting (Cloudflare)</td><td>monthly</td></tr>
+<tr><td>Staff sign-in, up to 50 people</td><td>nothing to pay</td></tr>
+<tr><td>Sending emails (Amazon, Sydney)</td><td>monthly</td></tr>
+<tr><td>Teams alerts</td><td>included with Microsoft 365</td></tr>
+<tr><td>AI summary of each enquiry (optional)</td><td>for each enquiry</td></tr>
+<tr><td>Text messages to on-call staff (optional)</td><td>for each text</td></tr>
+<tr><td>Google Play developer account</td><td>once</td></tr>
+<tr><td>Apple developer account, only for an iPhone app</td><td>yearly</td></tr>
 </table>
-<p>Typical total: about A$10 to A$15 a month for the parts already built. Estimates in Australian dollars, before GST. Providers can change their prices.</p></section>
+<p>Providers set their own prices and can change them.</p></section>
 <textarea class="out" id="out" readonly aria-label="Progress to copy"></textarea>
 </main>
 <footer>Mega Electrics preview &middot; questions: reply on WhatsApp</footer>
@@ -80,7 +80,7 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 40px;text-align:center}
   // [id, item, why it is needed, who at Mega usually has it, how to send it]
   var G = [
     ["Decisions and sign-off", "Management", "Nothing goes on megaelectrics.com.au until these are answered.", [
-      ["A1", "Review the website and app, and send the feedback form", "About 20 minutes. It tells us what to keep, change or remove.", "Managing Director or management team", "feedback.html, Send to Ryan"],
+      ["A1", "Review the website and app, and send the feedback form", "About 20 minutes. It tells us what to keep, change or remove.", "Managing Director or management team", "feedback.html, Send my answers"],
       ["A2", "Review the staff back end preview", "Pick which screens Mega wants. Only Enquiries, Website stats and Settings are built; the rest are designs.", "Management and operations", "Staff sign-in, Review and feedback screen"],
       ["A3", "Permission to name each client and show photos of their sites", "The site names CPB, Redpath, Queensland Rail, Patrick, Brisbane City Council, Origin APLNG, Hanson, Urban Utilities and others.", "Managing Director", "Yes or no for each client"],
       ["A4", "Permission to show the leadership team", "Mega's current website names the leadership team. Tell us who to show, with titles.", "Managing Director", "List of names and titles"],
@@ -129,15 +129,15 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 40px;text-align:center}
       ["D12", "A short 'who we are' video", "Optional. 60 to 90 seconds of Kevin and a few of the crew talking about the work.", "Managing Director", "Video file, or ask us to plan a shoot"]
     ]],
     ["Accounts and access", "IT provider and management", "Mega owns every account. Mega's card, Mega's name, Mega's control.", [
-      ["E1", "Cloudflare account in Mega's name", "Runs the staff back end. About A$7 a month.", "IT provider", "Create it, then add Ryan as a member"],
+      ["E1", "Cloudflare account in Mega's name", "Runs the staff back end.", "IT provider", "Create it, then add your website contact as a member"],
       ["E2", "Two email records added to Mega's email domain", "So emails from the website do not land in spam.", "IT provider", "We supply the exact records"],
       ["E3", "Microsoft 365 admin approval", "Lets staff sign in with the work account they already use.", "IT provider or Microsoft 365 admin", "One approval click"],
       ["E4", "Who controls the megaelectrics.com.au domain and current hosting", "Needed for the switch-over on launch day.", "Office or the old web designer", "Contact name"],
-      ["E5", "Google Play developer account in Mega's name", "To publish the Android app. About A$36, once.", "IT provider or management", "Create it, then add Ryan as a user"],
+      ["E5", "Google Play developer account in Mega's name", "To publish the Android app.", "IT provider or management", "Create it, then add your website contact as a user"],
       ["E6", "Choice of email sending service", "Options are in the feedback form, section B. The default is Amazon in Sydney.", "IT provider", "Answer in the feedback form"],
       ["E7", "Teams channel for alerts", "Optional. New enquiries and faults can post into a Teams channel.", "IT provider", "Channel name"],
-      ["E8", "Apple developer account", "Only if Mega wants an iPhone app. A$149 a year.", "Management", "Yes or no"],
-      ["E9", "Business Google account", "For the Google Business Profile, so Mega shows correctly in Google Maps and local search.", "Office or IT provider", "Add Ryan as a manager"]
+      ["E8", "Apple developer account", "Only if Mega wants an iPhone app.", "Management", "Yes or no"],
+      ["E9", "Business Google account", "For the Google Business Profile, so Mega shows correctly in Google Maps and local search.", "Office or IT provider", "Add your website contact as a manager"]
     ]]
   ];
   var KEY = "mega-needs-v1", S = {};
@@ -179,11 +179,12 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 40px;text-align:center}
   document.getElementById("cpy").onclick = function () {
     var a = all(), text = "Mega: what we need, progress\n" + a.map(function (i) { return "[N-" + i[1] + "] " + (S[i[1]] ? "DONE" : "open") + ": " + i[2]; }).join("\n");
     var o = document.getElementById("out"); o.style.display = "block"; o.value = text;
-    var done = function () { toast("Copied. Paste it into a message to Ryan."); };
+    var done = function () { toast("Copied. Paste it into a message to your website contact."); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { o.focus(); o.select(); toast("Select all and copy"); });
     else { o.focus(); o.select(); toast("Select all and copy"); }
   };
   draw();
 })();
 </script>
+<script src="steps.js" data-items=".it" data-names="Decisions|Company|Contacts|Photos|Accounts|Costs"></script>
 <script id="pvjs">if(window.App)document.documentElement.classList.add("in-app");</script><script src="mega-trust.js" defer></script></body></html>

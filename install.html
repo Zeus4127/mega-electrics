@@ -46,7 +46,11 @@ a{color:var(--blue)}</style><!--type-scale-v1--><style id="r2pub">html.in-app a[
 </main><footer>Mega Electrics &middot; v2.57 &middot; <a href="index.html">Back to the website</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="help.html">Help and fix</a> &middot; <a href="staff-demo.html">Staff sign-in</a></footer>
 <script>(function(){var u='https://zeus4127.github.io/mega-electrics/',t='Mega Electrics website + app preview';
 function done(b,s){b.textContent=s;setTimeout(function(){b.textContent=b.id==='copy'?'Copy link':'Share link'},2500)}
-document.getElementById('copy').onclick=function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){done(b,'Copied')});};
+function byHand(b){var f=document.getElementById('linkBox');if(!f){f=document.createElement('label');f.id='linkBox';f.style.cssText='display:block;margin-top:12px;font-weight:600';f.textContent='Press and hold the link to copy it';
+var i=document.createElement('input');i.readOnly=true;i.value=u;i.style.cssText='display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:48px;padding:10px 12px;font:16px Inter,system-ui,sans-serif;color:#18284c;background:#eceff3;border:1px solid #2e4476;border-radius:10px';f.appendChild(i);b.parentNode.insertAdjacentElement('afterend',f)}
+var x=f.querySelector('input');x.focus();x.select()}
+function copy(b,s){try{navigator.clipboard.writeText(u).then(function(){done(b,s)},function(){byHand(b)})}catch(e){byHand(b)}}
+document.getElementById('copy').onclick=function(){copy(this,'Copied')};
 document.getElementById('share').onclick=function(){var b=this;if(window.App&&App.share){App.share(t+': '+u);return}
-if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return}if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){done(b,'Link copied')});};})();</script>
+if(navigator.share){navigator.share({title:t,url:u}).catch(function(e){if(!e||e.name!=='AbortError')copy(b,'Link copied')});return}copy(b,'Link copied')};})();</script>
 <script id="pvjs">if(window.App)document.documentElement.classList.add("in-app");</script><script src="mega-trust.js" defer></script></body></html>
