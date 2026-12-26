@@ -17,6 +17,9 @@
   var CONFIG = {
     clarityId: "",          // Microsoft Clarity project id: loads Clarity after Accept. Empty = off.
     cloudflareToken: "",    // Cloudflare Web Analytics token: cookie-free page counts. Empty = off.
+    // Queensland electrical contractor licence, exactly as printed on the licence. Shows at the foot of every page
+    // once both are filled in (Electrical Safety Regulation 2013 (Qld), section 65). Empty = nothing shown.
+    qldLicence: { number: "", name: "" },
     preview: true           // keep stats and sign-ups on this device and show them in the staff console
   };
   var CONSENT = "mega_consent", STATS = "mega_stats", NEWS = "mega_nl";
@@ -136,6 +139,10 @@
 
   /* ---------- footer: newsletter row, Cookies and Cookie settings links ---------- */
   function footer() {
+    var lic = CONFIG.qldLicence;
+    if (lic.number && lic.name) document.querySelectorAll(".tbc-clean").forEach(function (e) {
+      if (e.textContent.trim() === "Licence numbers on request.") e.textContent = " QLD electrical contractor licence " + lic.number + ". NSW and VIC licence numbers on request.";
+    });
     var legal = document.querySelector("footer .legal"); if (!legal) return;
     if (!legal.querySelector('a[href="cookies.html"]')) {
       var priv = legal.querySelector('a[href="privacy.html"]');
@@ -144,12 +151,17 @@
       s.addEventListener("click", function () { banner(true, legal); });
       if (priv) { priv.insertAdjacentElement("afterend", s); priv.insertAdjacentElement("afterend", c); } else { legal.appendChild(c); legal.appendChild(s); }
     }
+    if (lic.number && lic.name && !document.querySelector(".lic-row")) {
+      var line = el("p", "lic-row"); line.style.cssText = "grid-column:1/-1;order:5;margin:0;font-weight:600";
+      line.textContent = lic.name + ". Licensed under the Electrical Safety Act 2002 (Qld): electrical contractor licence " + lic.number + ".";
+      legal.parentNode.insertBefore(line, legal);
+    }
     if (!document.querySelector(".nl-row")) {
       var row = el("div", "nl-row",
         '<h3 id="nlH">Mega news by email</h3>' +
         '<form novalidate aria-labelledby="nlH"><input type="email" name="email" required autocomplete="email" placeholder="Your work email" aria-label="Your work email">' +
         '<button type="submit">Sign up</button>' +
-        '<p class="nl-note">Occasional project news from Mega Electrics. Unsubscribe any time. See the <a href="privacy.html#marketing">privacy notice</a>.</p>' +
+        '<p class="nl-note">' + (CONFIG.preview ? "The newsletter hasn't started yet. When it does: occasional" : "Occasional") + ' project news from Mega Electrics. Unsubscribe any time. See the <a href="privacy.html#marketing">privacy notice</a>.</p>' +
         '<p class="nl-msg" role="status"></p></form>');
       legal.parentNode.insertBefore(row, legal);
       var f = row.querySelector("form");
@@ -160,7 +172,7 @@
         subscribe(email, "Footer sign-up form", "");
         input.value = "";
         msg.textContent = CONFIG.preview
-          ? "Thanks, your sign-up is saved. Every email will have an unsubscribe link."
+          ? "Thanks. Mega's newsletter hasn't started yet, so nothing has been sent to Mega. Your email address is saved on this device only."
           : "Thanks, your sign-up is saved. Every email will have an unsubscribe link.";
       });
     }
