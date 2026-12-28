@@ -10,12 +10,12 @@
 --orange:#fa842d;--orange-d:#ef7415;--on-orange:#1a1206;
 --bg:#eef1f6;--card:#fff;--soft:#f4f6fa;--soft2:#e8ecf4;--ink:#1a2238;--head:#14234a;--muted:#55607a;--line:#dfe4ee;--edge:#c3ccdd;
 --blue:#2e4b8f;--blue-l:#e7edf9;--blue-d:#27427f;--past:#a9b9de;--c1:#1f3568;--c2:#4d70c0;--c3:#92abe2;--c4:#c6d2ee;
---ok:#19693a;--okbg:#e2f3e8;--warn:#7a4e00;--warnbg:#fdf0d5;--warnln:#d99a1c;--bad:#b0261a;--badbg:#fce8e5;--badln:#d0402f;--focus:#4d7be0;
+--ok:#19693a;--okbg:#e2f3e8;--warn:#7a4e00;--warnbg:#fdf0d5;--warnln:#d99a1c;--bad:#b0261a;--badbg:#fbeadf;--badln:#d0402f;--focus:#4d7be0;
 --r:14px;--r2:9px;--sh:0 1px 2px rgba(20,35,74,.06),0 6px 18px rgba(20,35,74,.05);--fd:Sora,"Segoe UI",system-ui,sans-serif;--fb:Inter,"Segoe UI",system-ui,sans-serif;--fs:15px;--fs2:13.5px;--tap:38px;--gap:16px}
 html[data-theme=dark]{--side:#0c1630;--side2:#1d2d56;--strip:14 25 54;
 --bg:#0f182e;--card:#17233f;--soft:#1d2b4b;--soft2:#26365a;--ink:#e9eefa;--head:#fff;--muted:#aab7d2;--line:#293a60;--edge:#40537f;
 --blue:#7d9ce8;--blue-l:#24376a;--blue-d:#c3d3fa;--past:#46609f;--c1:#5b7fd8;--c2:#93aff0;--c3:#c4d3f8;--c4:#40558c;
---ok:#86dba8;--okbg:#163b2a;--warn:#f5cb78;--warnbg:#41320f;--warnln:#d99a1c;--bad:#ffa99f;--badbg:#4a1f1c;--badln:#ec6a5a;--focus:#9db8ff;--sh:none;color-scheme:dark}
+--ok:#86dba8;--okbg:#163b2a;--warn:#f5cb78;--warnbg:#41320f;--warnln:#d99a1c;--bad:#ffb899;--badbg:#4a1f1c;--badln:#ec6a5a;--focus:#9db8ff;--sh:none;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none}html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:80px}
 body{margin:0;font:400 var(--fs)/1.45 var(--fb);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}b{font-weight:600}
@@ -193,8 +193,17 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
 .kan .tk{grid-template-columns:minmax(0,1fr)}.kan .r2{flex-wrap:wrap;gap:4px 5px}.kan .r2>b{margin-left:auto}.kan .r2.ln{flex-wrap:nowrap}@media(min-width:1240px) and (max-width:1699px){.kan .tk{padding:11px 10px}.kan .pill{padding-left:7px;padding-right:7px;letter-spacing:-.01em}}
 @media(min-width:1700px){.kan .tk{padding:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none}.hc.run .st{animation:none}}
+</style><style id="safearea">:root{--sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--sal:var(--safe-area-inset-left,env(safe-area-inset-left,0px));--sar:var(--safe-area-inset-right,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:66;background:var(--side)}
+.top{top:var(--sat);padding-left:max(28px,var(--sal));padding-right:max(28px,var(--sar))}
+.drawer{padding-top:calc(18px + var(--sat));padding-bottom:calc(40px + var(--sab));padding-right:max(24px,var(--sar))}
+.guide{bottom:calc(16px + var(--sab));left:max(16px,var(--sal));right:max(16px,var(--sar))}
+.gate{padding-bottom:var(--sab)}
+.dock{padding-bottom:calc(5px + var(--sab))!important;padding-left:max(4px,var(--sal));padding-right:max(4px,var(--sar))}
+@media(max-width:899px){#side{padding-top:calc(14px + var(--sat));padding-bottom:var(--sab)}}
+@media(max-width:700px){.top{padding-left:max(12px,var(--sal));padding-right:max(12px,var(--sar))}}
 </style></head><body>
-<div class="demo">Design preview of the Mega staff back end. Every company, person, number and dollar amount here is made up. Nothing is saved or sent. <a href="start.html">Back to the tour</a></div>
+<div class="demo">Design preview of the Mega staff back end. Every company, person, number and dollar amount here is made up. Nothing is saved or sent. <a href="field-demo.html">Try a field record with no signal</a> or <a href="start.html">go back to the tour</a>.</div>
 <div class="app">
 <aside id="side" aria-label="Sections"><div class="brand"><img src="brand/logo-mark.png" alt=""><div>ELECTRICS<small>Operations console</small></div></div><nav id="nav"></nav>
 <div class="legend"><p><i class="b"></i>Built and tested, ready to switch on</p><p><i></i>Design preview, built after sign-off</p></div></aside>
@@ -214,7 +223,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
 <script>
 (function () {
   var $ = function (s) { return document.querySelector(s); }, now = Date.now(), DAY = 864e5, HR = 36e5;
-  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function money(n) { return n >= 1e6 ? "A$" + (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + "m" : "A$" + Math.round(n / 1e3) + "k"; }
   function day(off) { return new Date(now + off * DAY).toLocaleDateString("en-AU", { day: "numeric", month: "short" }); }
   function ago(h) { return h < 1 ? Math.round(h * 60) + " min ago" : h < 24 ? Math.round(h) + " h ago" : Math.round(h / 24) + " d ago"; }
@@ -267,18 +276,18 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
     { id: 14, n: "Council depot solar and EV charging", c: "Northgate Council", s: "cou", st: "QLD", v: 0.7e6, pr: 55, g: 2, due: 14, o: "Estimating QLD" }
   ];
   var ENQ = [
-    { id: 1, ref: "ME-24181", name: "Priya Natarajan", c: "Riverside Tunnel Alliance", email: "priya@riverside-tunnel.example.com", ph: "0491 570 156", kind: "Quote", st: "QLD", status: "New", must: 1, h: 0.4, s: "tun",
+    { id: 1, ref: "ME-24181", name: "Priya Natarajan", c: "Riverside Tunnel Alliance", email: "priya@riverside-tunnel.example.com", ph: "07 5550 5156", kind: "Quote", st: "QLD", status: "New", must: 1, h: 0.4, s: "tun",
       msg: "We need temporary 22 kV supply and a 1.5 MVA kiosk for the TBM launch site from March. Can you price supply, install and 12 months of maintenance?",
       ai: "Temporary 22 kV supply and 1.5 MVA kiosk for a tunnel boring machine launch site from March, with 12 months of maintenance. Existing Tier 1 client.", urg: "Today" },
-    { id: 2, ref: "ME-24180", name: "Tom Becker", c: "Becker Cold Stores", email: "tom@beckercold.example.com", ph: "0491 570 157", kind: "Fault", st: "QLD", status: "Assigned", must: 0, urgent: 1, h: 1.2, s: "fac", who: "QLD on-call",
+    { id: 2, ref: "ME-24180", name: "Tom Becker", c: "Becker Cold Stores", email: "tom@beckercold.example.com", ph: "07 5550 5157", kind: "Fault", st: "QLD", status: "Assigned", must: 0, urgent: 1, h: 1.2, s: "fac", who: "QLD on-call",
       msg: "Main switchboard tripping every hour, freezer room temperatures rising. Need someone today.", ai: "Repeated main switchboard trips at a cold store. Stock at risk.", urg: "Now" },
-    { id: 3, ref: "ME-24179", name: "Hannah Lowe", c: "Western Logistics Park", email: "hannah@wlp.example.com", ph: "0491 570 158", kind: "Quote", st: "NSW", status: "Quoted", h: 26, s: "fac", who: "Estimating NSW",
+    { id: 3, ref: "ME-24179", name: "Hannah Lowe", c: "Western Logistics Park", email: "hannah@wlp.example.com", ph: "07 5550 5158", kind: "Quote", st: "NSW", status: "Quoted", h: 26, s: "fac", who: "Estimating NSW",
       msg: "Quote for LV reticulation and lighting to three new warehouse pads, roughly 18,000 m2 in total." },
-    { id: 4, ref: "ME-24178", name: "Marco Ricci", c: "", email: "marco.ricci@example.com", ph: "0491 570 159", kind: "General", st: "VIC", status: "New", h: 30, s: "fac", msg: "Do you install EV chargers for a small business car park (6 bays)?" },
-    { id: 5, ref: "ME-24177", name: "Sarah Okafor", c: "Harbourside Port Services", email: "sarah@harbourside.example.com", ph: "0491 570 110", kind: "Quote", st: "QLD", status: "Won", must: 1, h: 72, s: "hv", who: "QLD project manager",
+    { id: 4, ref: "ME-24178", name: "Marco Ricci", c: "", email: "marco.ricci@example.com", ph: "07 5550 5159", kind: "General", st: "VIC", status: "New", h: 30, s: "fac", msg: "Do you install EV chargers for a small business car park (6 bays)?" },
+    { id: 5, ref: "ME-24177", name: "Sarah Okafor", c: "Harbourside Port Services", email: "sarah@harbourside.example.com", ph: "07 5550 5110", kind: "Quote", st: "QLD", status: "Won", must: 1, h: 72, s: "hv", who: "QLD project manager",
       msg: "Crane drive upgrade on two ship-to-shore cranes during the April shutdown." },
-    { id: 6, ref: "ME-24176", name: "Liam Chen", c: "", email: "liam.chen@example.com", ph: "0491 570 313", kind: "Careers", st: "NSW", status: "Closed", h: 96, s: "hv", msg: "Third-year apprentice looking to move into HV work. CV attached." },
-    { id: 7, ref: "ME-24175", name: "Grace Tan", c: "Northgate Council", email: "grace.tan@northgate.example.com", ph: "0491 570 737", kind: "Quote", st: "QLD", status: "New", h: 3, s: "cou",
+    { id: 6, ref: "ME-24176", name: "Liam Chen", c: "", email: "liam.chen@example.com", ph: "07 5550 5313", kind: "Careers", st: "NSW", status: "Closed", h: 96, s: "hv", msg: "Third-year apprentice looking to move into HV work. CV attached." },
+    { id: 7, ref: "ME-24175", name: "Grace Tan", c: "Northgate Council", email: "grace.tan@northgate.example.com", ph: "07 5550 5737", kind: "Quote", st: "QLD", status: "New", h: 3, s: "cou",
       msg: "Sports field lighting, four fields, 200 lux. Budget pricing wanted for next year's capital plan.", ai: "Sports field lighting for four fields. Budget price only, not urgent.", urg: "This week" },
     { id: 8, ref: "ME-24174", name: "SEO Expert", c: "", email: "rank1@example.com", ph: "", kind: "General", st: "", status: "Held as spam", h: 5, s: "fac", msg: "We can get your website to page 1 of Google guaranteed!!! Reply for prices." }
   ];
@@ -336,7 +345,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
     { ref: "F-1184", c: "Eastfield Private Hospital", site: "Fairfield, VIC", st: "VIC", issue: "Generator failed weekly test", h: 9, step: 4, tech: "VIC on-call", sla: 30, resp: 22 }
   ];
   var FSTEP = ["Logged", "Dispatched", "On site", "Power restored"];
-  var ROSTER = [["QLD on-call", "0491 571 266", "QLD", 1], ["QLD backup", "0491 571 491", "QLD", 2], ["NSW on-call", "0491 571 804", "NSW", 1], ["VIC on-call", "0491 572 549", "VIC", 1], ["Overseas duty manager", "0491 572 665", "INT", 1]];
+  var ROSTER = [["QLD on-call", "07 5550 5266", "QLD", 1], ["QLD backup", "07 5550 5491", "QLD", 2], ["NSW on-call", "07 5550 5804", "NSW", 1], ["VIC on-call", "07 5550 5549", "VIC", 1], ["Overseas duty manager", "07 5550 5665", "INT", 1]];
   var ASSETS = [
     ["Northgate Water", "Pump station 4", "11 kV ring main unit", 310, 55, "Pass"], ["Northgate Water", "Pump station 9", "VSD 250 kW", 40, -3, "Fault open"],
     ["Eastfield Private Hospital", "Plant room", "1 MVA transformer, oil test", 350, 15, "Pass"], ["Eastfield Private Hospital", "Generator hall", "1.2 MVA generator", 7, 0, "Failed test"],
@@ -469,14 +478,14 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
       var f = S.enqF; return (e.st ? inR(e.st) : true) && (f === "All" ? e.status !== "Held as spam" : f === "Open" ? e.status === "New" || e.status === "Assigned" : f === "Must look at" ? e.must && (e.status === "New" || e.status === "Assigned") : e.status === f); });
     if (S.enq == null && rows[0] && matchMedia("(min-width:900px)").matches) S.enq = rows[0].id;   /* on a laptop the first enquiry is already open beside the list */
     var e = ENQ.filter(function (x) { return x.id === S.enq; })[0], det = "";
-    if (e) det = '<div class="card det"><div><span class="sm">' + e.ref + " · " + ago(e.h) + " · " + e.kind + " · " + (e.st || "No state") + '</span><div class="ch" style="margin:4px 0 2px"><h2>' + esc(e.name) + "</h2>" + (e.must ? pill("Tier 1 client", "or") : "") + "</div><p>" + esc(e.c || "Private enquiry") + '</p><p class="sm">' + esc(e.ph || "No phone") + " · " + esc(e.email) + '</p></div><p class="q">' + esc(e.msg) + "</p>" +
-      (e.ai ? '<div class="ai"><b>AI summary</b> (check before acting): ' + esc(e.ai) + "<br><b>Suggested urgency:</b> " + e.urg + "</div>" : "") +
+    if (e) det = '<div class="card det"><div><span class="sm">' + esc(e.ref) + " · " + ago(e.h) + " · " + esc(e.kind) + " · " + esc(e.st || "No state") + '</span><div class="ch" style="margin:4px 0 2px"><h2>' + esc(e.name) + "</h2>" + (e.must ? pill("Tier 1 client", "or") : "") + "</div><p>" + esc(e.c || "Private enquiry") + '</p><p class="sm">' + esc(e.ph || "No phone") + " · " + esc(e.email) + '</p></div><p class="q">' + esc(e.msg) + "</p>" +
+      (e.ai ? '<div class="ai"><b>AI summary</b> (check before acting): ' + esc(e.ai) + "<br><b>Suggested urgency:</b> " + esc(e.urg) + "</div>" : "") +
       '<div class="chips">' + bt("eas:me", "Assign to me", "pr") + bt("etn:x", "Turn into a tender") + bt("say:Reply drafted (nothing sent)", "Draft reply") + (e.status === "Held as spam" ? bt("est:New", "Not spam") : "") + "</div>" +
       '<h3>Status</h3><div class="chips pick">' + ["New", "Assigned", "Quoted", "Won", "Lost", "Closed"].map(function (s) { return bt("est:" + s, s, e.status === s ? "on" : ""); }).join("") + "</div>" +
       '<p class="sm">Assigned to: <b>' + esc(e.who || "Nobody yet") + '</b></p><textarea aria-label="Note" placeholder="Add a note for the team"></textarea><div>' + bt("say:Note saved", "Save note") + "</div></div>";
     var wide = matchMedia("(min-width:900px)").matches;
     return '<div class="card tabbar"><div class="tabs">' + F.map(function (f) { return bt("ef:" + f, f, S.enqF === f ? "on" : ""); }).join("") + '</div></div><div class="split"><div class="stk"><div class="card"><div class="ats nohd">' +
-      (rows.map(function (r) { return '<button class="at' + (S.enq === r.id ? " on" : "") + '" data-act="eo:' + r.id + '"><span class="ic ' + (r.must ? "bad" : r.urgent ? "warn" : "") + '">' + ico(r.kind.indexOf("Fault") ? "enq" : "faults") + "</span><div><b>" + esc(r.c || r.name) + (r.must ? " " + pill("Must look at", "bad") : r.urgent ? " " + pill("Urgent", "warn") : "") + '</b><span class="sm">' + r.ref + " · " + r.kind + " · " + (r.st || "-") + " · " + ago(r.h) + " · " + esc(r.who || "Not assigned") + "</span></div>" + pill(r.status, r.status === "Won" ? "ok" : r.status === "New" ? "info" : "") + "</button>"; }).join("") || '<div class="empty"><span class="ic">' + ico("enq") + "</span><p>Nothing here.</p></div>") +
+      (rows.map(function (r) { return '<button class="at' + (S.enq === r.id ? " on" : "") + '" data-act="eo:' + r.id + '"><span class="ic ' + (r.must ? "bad" : r.urgent ? "warn" : "") + '">' + ico(r.kind.indexOf("Fault") ? "enq" : "faults") + "</span><div><b>" + esc(r.c || r.name) + (r.must ? " " + pill("Must look at", "bad") : r.urgent ? " " + pill("Urgent", "warn") : "") + '</b><span class="sm">' + esc(r.ref) + " · " + esc(r.kind) + " · " + esc(r.st || "-") + " · " + ago(r.h) + " · " + esc(r.who || "Not assigned") + "</span></div>" + pill(r.status, r.status === "Won" ? "ok" : r.status === "New" ? "info" : "") + "</button>"; }).join("") || '<div class="empty"><span class="ic">' + ico("enq") + "</span><p>Nothing here.</p></div>") +
       '</div><p class="note">Pick an enquiry to read it, assign it or change its status. Tier 1 clients are flagged automatically and can never be held as spam.</p></div>' + (wide ? '<div class="card fx">' + ch("Enquiries per week", "last 8 weeks") + perWeek() + "</div>" : "") + "</div>" + (det || (wide ? '<div class="card empty"><span class="ic">' + ico("enq") + "</span><p>Nothing here.</p></div>" : "")) + "</div>";
   };
   V.pipe = function () {
@@ -596,7 +605,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
       var o = '<p class="sm" style="padding:0 2px">Last 7 days. Sample data, made up to show the screen. Real numbers come from Microsoft Clarity and Cloudflare once Mega switches them on.</p>' +
         ks([["Visitors", "1,284", "sample"], ["Time on site", "2 min 41 s", "average, sample"], ["Pages per visit", "3.2", "sample"]]) + '<div class="g g3">' + where + parts.from + mineCard + "</div>";
       /* heat map */
-      var pages = {}; ALL_PAGES.forEach(function (p) { pages[p[0]] = 1; }); clicks.forEach(function (x) { pages[x.page] = 1; });
+      var pages = {}; ALL_PAGES.forEach(function (p) { pages[p[0]] = 1; }); if (!pages[HM.page]) HM.page = "index.html";
       var mine = clicks.filter(function (x) { return x.page === HM.page && x.size === HM.size; });
       o += '<div class="card">' + ch("Heat map", "where people tap on each page") + '<div class="hm"><div class="hm-c"><label class="sm">Page <select data-hm="page" aria-label="Page">' + Object.keys(pages).sort(function (a, b) { return pname(a).localeCompare(pname(b)); }).map(function (p) { return '<option value="' + esc(p) + '"' + (p === HM.page ? " selected" : "") + ">" + esc(pname(p)) + "</option>"; }).join("") + '</select></label><div class="seg">' +
         ["phone", "laptop", "wide"].map(function (s) { return '<button class="bt' + (HM.size === s ? " on" : "") + '" data-hm="size:' + s + '">' + s.charAt(0).toUpperCase() + s.slice(1) + "</button>"; }).join("") + "</div>" +
@@ -628,7 +637,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
     }
     function drawHeat() {
       var box = document.getElementById("hmBox"); if (!box) return;
-      var W = { phone: 390, laptop: 1000, wide: 1600 }[box.dataset.size], page = box.dataset.page, size = box.dataset.size;
+      var W = { phone: 390, laptop: 1000, wide: 1600 }[box.dataset.size] || 390, rawPage = box.dataset.page, page = ALL_PAGES.some(function (p) { return p[0] === rawPage; }) ? rawPage : "index.html", size = box.dataset.size;
       var avail = Math.max(260, box.clientWidth), sc = Math.min(1, avail / W);
       box.innerHTML = '<div class="hm-w empty"><span class="ic">' + ico("web") + '</span><p role="status">Loading the page preview</p></div><div class="hm-in" style="width:' + W + "px;transform:scale(" + sc + ')"><iframe title="Page preview for the heat map" tabindex="-1" src="' + esc(page) + '" style="width:' + W + 'px" loading="lazy"></iframe><canvas></canvas></div>';
       var fr = box.querySelector("iframe"), cv = box.querySelector("canvas"), inner = box.querySelector(".hm-in"), wait = box.querySelector(".hm-w");
@@ -668,7 +677,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
         wr("mega_nl", l); logIt("Unsubscribed " + (off ? off.email : "")); show(); toast("Unsubscribed. Kept on the do-not-email list with today's date");
       }
       else if (a[0] === "csv") {
-        var l2 = rd("mega_nl", []), g3 = rd("mega_nl_unsub", []), q = function (s) { return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; };
+        var l2 = rd("mega_nl", []), g3 = rd("mega_nl_unsub", []), q = function (s) { var t = String(s == null ? "" : s); if (/^[=+\-@\t\r\n]/.test(t) || /^[\s\u0000-\u001F]+[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
         var iso = function (t) { return t ? new Date(t).toISOString() : ""; };
         var csv = ["Name,Email,Status,How they agreed,Page,Agreed,Unsubscribed"]
           .concat(l2.map(function (x) { return [x.name, x.email, "Subscribed", x.how, x.page, iso(x.at), ""].map(q).join(","); }))
