@@ -31,7 +31,7 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 40px;text-align:center}
 <main class="wrap">
 <section class="card"><h2>Check and fix</h2><div id="list"></div><p id="sum" role="status"></p>
 <div class="row"><button class="btn" id="go" type="button">Check and fix now</button><a class="btn line" id="fresh" href="index.html" hidden>Open the fresh website</a></div>
-<p class="muted">It clears old saved copies of the site and resets saved settings on this device only. Feedback you have typed is kept.</p></section>
+<p class="muted">It clears old saved copies of the site and resets saved settings on this device only.</p></section>
 <section class="card"><h2>Still not right? Tell us</h2><label><b>What went wrong?</b><textarea id="what" placeholder="For example: the quote form would not send, or a photo is missing on the Queensland page"></textarea></label>
 <textarea id="rep" readonly aria-label="Problem report"></textarea>
 <div class="row"><button class="btn" id="send" type="button">Send the report</button><button class="btn line" id="mail" type="button">Send by email</button><button class="btn line" id="copy" type="button">Copy the report</button></div>
@@ -40,7 +40,7 @@ footer{color:var(--muted);font-size:15px;padding:8px 0 40px;text-align:center}
 </main><footer>Mega Electrics &middot; Help and fix</footer>
 <script>
 (function () {
-  var FILES = ["index.html", "qld.html", "nsw.html", "vic.html", "data/items.js", "capability.html"], KEEP = ["mega-handover-v2", "mega-console-review", "mega-needs-v1", "mega_consent", "mega_nl", "mega_nl_unsub"], res = [], ver = "";
+  var FILES = ["index.html", "qld.html", "nsw.html", "vic.html", "data/items.js", "capability.html"], KEEP = ["mega-handover-v2", "mega-needs-v1", "mega_consent", "mega_nl", "mega_nl_unsub"], res = [], ver = "";
   var $ = function (i) { return document.getElementById(i); }, inApp = !!window.App || location.protocol === "file:";
   function get(u) { return fetch(u + (u.indexOf("?") < 0 ? "?" : "&") + "check=" + Date.now(), { cache: "no-store" }); }
   var STEPS = [

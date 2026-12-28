@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><title>Mega Operations Console</title>
 <link rel="icon" href="brand/logo-mark.png">
 <style>
@@ -24,7 +24,7 @@ svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-l
 .sm,small{color:var(--muted);font-size:var(--fs2)}
 
 /* frame */
-.demo{background:var(--soft2);color:var(--muted);font-size:13px;line-height:18px;padding:6px 16px;text-align:center}
+.demo{background:var(--soft2);color:var(--muted);font-size:13px;line-height:18px;padding:calc(6px + var(--safe-area-inset-top,env(safe-area-inset-top,0px))) max(16px,var(--safe-area-inset-right,env(safe-area-inset-right,0px))) 6px max(16px,var(--safe-area-inset-left,env(safe-area-inset-left,0px)));text-align:center}
 .demo a{color:var(--blue-d);font-weight:600;display:inline-block;padding:13px 6px;margin:-13px 0}
 .app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:calc(100vh - 30px);background:linear-gradient(90deg,var(--side) 264px,transparent 264px)}
 #side{position:sticky;top:0;height:calc(100vh - 30px);color:var(--side-t);background:var(--side);display:flex;flex-direction:column;z-index:40}
@@ -380,11 +380,9 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
     safety: ["Safety advisor", "Safety, permits, tickets and plant."], accounts: ["Accounts", "Clients, job values and reports only."], viewer: ["View only", "Dashboard, jobs and the crew schedule. Cannot change anything."] };
   var ACCESS = { admin: "*", manager: "dash enq pipe clients jobs sched faults assets people plant safety permits docs reports web", estimator: "dash enq pipe clients jobs docs reports",
     supervisor: "dash jobs sched faults assets people plant safety permits", safety: "dash safety permits people plant docs", accounts: "dash clients jobs reports", viewer: "dash jobs sched" };
-  var PREVIEW = ["built", "review", "golive", "extras", "health", "search"];
+  var PREVIEW = ["built", "health", "search"];
   function canRole(r, v) { return ACCESS[r] === "*" || (" " + ACCESS[r] + " ").indexOf(" " + v + " ") > -1; }
   function can(v) { return PREVIEW.indexOf(v) > -1 || canRole(S.role, v); }
-  var RV = {}; try { RV = JSON.parse(localStorage.getItem("mega-console-review") || "{}"); } catch (e) {}
-  function saveRV() { try { localStorage.setItem("mega-console-review", JSON.stringify(RV)); } catch (e) {} }
   function inR(st) { return S.region === "all" || st === S.region; }
   function job(id) { return JOBS.filter(function (j) { return j.id === id; })[0]; }
   function jobs() { return JOBS.filter(function (j) { return inR(j.st) && (S.sec === "all" || j.s === S.sec); }); }
@@ -700,59 +698,10 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
   };
 
 
-  var GQ = [["G1", "Overall, is this the kind of back end Mega wants?", ["Yes", "Mostly", "No, see my comment"]], ["G2", "Which screens matter most at launch?", null], ["G3", "Is anything missing?", null],
-    ["G4", "Who at Mega should be an Administrator?", null], ["G5", "Who else needs access, and to which screens?", null], ["G6", "What should we change about the website or app?", null]];
-  var CHOICE = ["Keep as shown", "Keep, but change it", "Must have at launch", "Not needed"];
-  var EXTRAS = [["portal", "Client portal", "Clients sign in to see their own jobs, test reports and maintenance dates.", "Bigger build"], ["iphone", "iPhone app", "The same app for iPhones, on the App Store.", "Medium"],
-    ["qr", "QR tags on equipment", "Scan a tag on a switchboard to see its history or report a fault.", "Medium"], ["swms", "Digital sign-on", "Crews sign the work method statement and site induction on their phone.", "Medium"],
-    ["time", "Timesheets", "Hours entered on the phone, approved by the supervisor, sent to payroll.", "Bigger build"], ["drone", "Progress photo galleries", "Drone and site photos per job, shared with the client by link.", "Quick"],
-    ["tender", "Tender library", "Past tenders, capability statements and CVs in one searchable place.", "Medium"], ["aitender", "AI tender helper", "Drafts tender answers from past submissions for a person to check.", "Medium"],
-    ["subbie", "Subcontractor portal", "Subcontractors upload insurance and tickets, and get reminders before they expire.", "Medium"], ["stock", "Cable and stock register", "Cable drums, lengths left and where each one is.", "Medium"],
-    ["po", "Purchase orders", "Raise and approve orders against a job, with spending limits by role.", "Bigger build"], ["acct", "Accounting link", "Send won jobs and invoices to the accounting system Mega already uses.", "Medium"],
-    ["jobsys", "Job system link", "Pass won work to a job system such as simPRO or Ascora.", "Quick"], ["livesafety", "Live safety figures on the website", "Show approved safety numbers on the public site, updated from the back end.", "Quick"],
-    ["careers", "Job applicant tracker", "Applications from the careers page tracked from first contact to start date.", "Medium"], ["travel", "Overseas crew tracker", "Flights, visas, medicals and rotations for crews working overseas.", "Medium"],
-    ["energy", "Client energy dashboards", "Live power use for solar farms, data halls and plants Mega maintains.", "Bigger build"], ["thermal", "Thermal scan reports", "Thermal photos and findings sent to the client as a tidy report.", "Quick"],
-    ["sms", "Text message alerts", "Text the on-call person and the client when a breakdown is logged.", "Quick"], ["lang", "Other languages", "Key pages in other languages for overseas clients.", "Quick"],
-    ["train", "Apprentice tracker", "Each apprentice's hours, skills signed off and college dates.", "Medium"]];
-  var NEEDS = [["Cloudflare account in Mega's name", "Runs the back end. Mega owns it, with Mega's card."], ["Two email records added to megaelectrics.com.au", "Mega's IT person does this, so emails don't land in spam."],
-    ["Microsoft 365 admin approval", "Lets staff sign in with their work account."], ["List of staff and their roles", "Who is an Administrator, manager, estimator and so on."],
-    ["Who gets which emails", "Quotes, faults, careers, accounts and trade partners."], ["24/7 on-call roster", "Names and mobile numbers for each state."],
-    ["Important client list", "Clients that must always be seen first."], ["Facts for the website", "Licence numbers, insurance, safety figures and office hours."],
-    ["Original photos and video", "Camera and drone files, not copies from WhatsApp."], ["Google Play account", "To publish the Android app under Mega's name."], ["Sign-off on the design", "Answers from the Review and feedback screen."]];
-  var COSTS = [["Back end hosting (Cloudflare)", "monthly"], ["Staff sign-in, up to 50 people", "nothing to pay"], ["Sending emails (Amazon, Sydney)", "monthly"], ["Teams alerts", "included with Microsoft 365"],
-    ["AI summary of each enquiry (optional)", "for each enquiry"], ["Text messages to on-call (optional)", "for each text"], ["Website hosting", "nothing to pay"]];
-  var ONCE = [["Google Play developer account", "once"], ["Apple developer account, only for an iPhone app", "yearly"], ["Extra screens marked Design preview", "quoted once Mega picks them"]];
   function screens() { var o = []; NAV.forEach(function (g) { g[1].forEach(function (n) { if (n[2] < 2) o.push(n); }); }); return o; }
-  function rvText() {
-    var L = ["MEGA BACK END REVIEW", ""];
-    GQ.forEach(function (q) { L.push("[" + q[0] + "] " + q[1] + " " + (RV[q[0]] || (q[2] ? q[2][0] : "(no answer)"))); });
-    L.push(""); screens().forEach(function (n) { L.push("[BE-" + n[0] + "] " + n[1] + ": " + (RV["BE-" + n[0]] || CHOICE[0]) + (RV["BC-" + n[0]] ? " | " + RV["BC-" + n[0]] : "")); });
-    var ex = EXTRAS.filter(function (e) { return RV["EX-" + e[0]]; }); L.push(""); L.push("[EXTRAS] " + (ex.map(function (e) { return e[1]; }).join(", ") || "none ticked"));
-    L.push("[READY] " + (NEEDS.map(function (n, i) { return RV["GL-" + i] ? n[0] : null; }).filter(Boolean).join(", ") || "nothing ticked yet"));
-    return L.join("\n");
-  }
-  function sendText(text, okMsg) {
-    try { if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {}); } catch (e) {}
-    var wa = function () { var u = "https://wa.me/?text=" + encodeURIComponent(text.slice(0, 6000)); if (window.App && App.open) App.open(u); else window.open(u, "_blank"); toast("Copied. Pick your website contact in WhatsApp and send."); };
-    if (navigator.share) navigator.share({ title: "Mega back end", text: text }).then(function () { toast(okMsg); }, function (er) { if (!er || er.name !== "AbortError") wa(); }); else wa();
-  }
   function copyText(text) { var done = function () { toast("Copied. Paste it into a message to your website contact."); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { var t = $("#rvout") || $("#hcout"); if (t) { t.focus(); t.select(); } toast("Select all and copy"); });
-    else { var t = $("#rvout") || $("#hcout"); if (t) { t.focus(); t.select(); } toast("Select all and copy"); } }
-  V.review = function () {
-    return '<div class="split wide rv"><div class="stk"><div class="card">' + ch("Overall") + '<div class="q2">' + GQ.map(function (q) { return "<label><b>" + q[1] + "</b>" + (q[2] ? '<select data-rv="' + q[0] + '">' + q[2].map(function (o) { return "<option" + (RV[q[0]] === o ? " selected" : "") + ">" + o + "</option>"; }).join("") + "</select>" : '<input type="text" data-rv="' + q[0] + '" value="' + esc(RV[q[0]] || "") + '" placeholder="Type here">') + "</label>"; }).join("") + "</div></div>" +
-      '<div class="card">' + ch("Screen by screen", 'already filled in as "Keep as shown", change only what you want') + table([["Screen", "c-n"], ["", "c-x"], ["Your call", "c-w"], ["Comment", "c-w"]], screens().map(function (n) {
-        return ["<b>" + n[1] + "</b>", bt("go:" + n[0], "Open"), '<select aria-label="' + n[1] + '" data-rv="BE-' + n[0] + '">' + CHOICE.map(function (c) { return "<option" + (RV["BE-" + n[0]] === c ? " selected" : "") + ">" + c + "</option>"; }).join("") + "</select>", '<input type="text" aria-label="Comment on ' + n[1] + '" data-rv="BC-' + n[0] + '" value="' + esc(RV["BC-" + n[0]] || "") + '" placeholder="What to change">']; }), "rv-t rt") + "</div></div>" +
-      '<div class="card pin">' + ch("Send it back", "includes the extras and checklist you ticked") + '<textarea id="rvout" readonly aria-label="Your answers">' + esc(rvText()) + '</textarea><div class="chips" style="margin-top:12px">' + bt("rvsend:x", "Send my answers", "pr") + bt("rvcopy:x", "Copy everything") + bt("rvclear:x", "Start again") + '</div><p class="note">Your answers stay saved on this device until you send them. Nothing is sent until you press Send.</p></div></div>';
-  };
-  V.extras = function () {
-    return '<div class="card">' + ch("Tick anything Mega would like", "ticked items go into the Review and feedback message") + '<div class="ex">' + EXTRAS.map(function (e) { return '<label><input type="checkbox" data-rv="EX-' + e[0] + '"' + (RV["EX-" + e[0]] ? " checked" : "") + '><span><span class="t"><b>' + e[1] + "</b>" + pill(e[3], e[3] === "Quick" ? "ok" : e[3] === "Medium" ? "info" : "warn") + '</span><span class="sm">' + e[2] + "</span></span></label>"; }).join("") + '</div><p class="note">Quick = days. Medium = a few weeks. Bigger build = planned and quoted first. Have another idea? Type it under "Is anything missing?" on the Review screen.</p></div>';
-  };
-  V.golive = function () {
-    return '<div class="g g2"><div class="card fx">' + ch("What we need from Mega", "tick what is ready") + NEEDS.map(function (n, i) { return '<label class="ck"><input type="checkbox" data-rv="GL-' + i + '"' + (RV["GL-" + i] ? " checked" : "") + "><span><b>" + n[0] + '</b><span class="sm">' + n[1] + "</span></span></label>"; }).join("") + "</div>" +
-      '<div class="stk"><div class="card">' + ch("What it costs to run", "paid by Mega, to the provider") + table([["Item", "c-n"], ["How it is paid", "r c-e2"]], COSTS.map(function (c) { return ["<b>" + c[0] + "</b>", c[1]]; }), "co-t") + '<p style="padding-top:12px;border-top:1px solid var(--line)"><b>Providers set their own prices</b> and Mega pays them directly.</p></div>' +
-      '<div class="card">' + ch("One-off and optional") + table([["Item", "c-n"], ["How it is paid", "r c-e2"]], ONCE.map(function (c) { return ["<b>" + c[0] + "</b>", c[1]]; }), "co-t") + '<p class="note">Providers can change their prices.</p></div></div></div>';
-  };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { var t = $("#hcout"); if (t) { t.focus(); t.select(); } toast("Select all and copy"); });
+    else { var t = $("#hcout"); if (t) { t.focus(); t.select(); } toast("Select all and copy"); } }
   var BUILT = [["Enquiry inbox", "Every website and app enquiry in one list, with a status, an owner and notes.", "enq"],
     ["Important-client flag", "Enquiries from Mega's key clients jump to the top.", "clients"],
     ["Fault routing and on-call roster", "Each kind of fault goes to the right person, day or night.", "faults"],
@@ -767,7 +716,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
     return '<div class="card start"><p><b>New here?</b> The walk-through follows one job from first enquiry to final report, in nine short steps.</p><div class="gr">' + bt("guide:0", "Start the walk-through", "pr") + "</div></div>" +
       '<div class="g g2"><div class="stk"><div class="card">' + ch("Ready to switch on", BUILT.length + " parts, built and tested") + BUILT.map(function (b) { return row('<span class="pill ok">Built</span>', b[0], b[1], b[2]); }).join("") +
       '<p class="note">22 automatic tests pass (17 November 2026). It is switched on once Mega owns the accounts, because real customer details pass through it.</p></div>' +
-      '<div class="card">' + ch("How it would roll out") + row(no(1), "Switch on what is built", "Needs the accounts listed under What we need and costs.", "golive") + row(no(2), "Mega picks the screens it wants", "Keep, change or drop each one under Review and feedback.", "review") + row(no(3), "Each chosen screen is built and tested", "One at a time, switched on when Mega is happy with it.") + "</div></div>" +
+      '<div class="card">' + ch("How it would roll out") + row(no(1), "Switch on what is built", "Connect Mega's own company accounts when ready to launch.", "settings") + row(no(2), "Mega picks the screens it wants", "Choose which preview screens to keep, change or leave out.") + row(no(3), "Each chosen screen is built and tested", "One at a time, switched on when Mega is happy with it.") + "</div></div>" +
       '<div class="card">' + ch("Designs to choose from", des.length + " screens in this preview") + des.map(function (n) { return row('<span class="pill">Design</span>', n[1], INFO[n[0]], n[0]); }).join("") +
       '<p class="note">Every name and number on these screens is made up, to show how each one would work.</p></div></div>';
   };
@@ -786,7 +735,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
     closeAll(); show(); window.scrollTo(0, 0); document.body.classList.add("guiding");
     var b = built(st[0]), g = $("#guide");
     g.innerHTML = '<div class="gp"><i style="width:' + Math.round(100 * (i + 1) / GUIDE.length) + '%"></i></div><small>Step ' + (i + 1) + " of " + GUIDE.length + " · " + (b === 1 ? "built and tested" : b === 0 ? "design preview" : "for this preview") + "</small><b>" + st[1] + "</b><p>" + st[2] + '</p><div class="gr">' +
-      (i > 0 ? '<button class="bt" data-act="guide:' + (i - 1) + '">Back</button>' : "") + (i < GUIDE.length - 1 ? '<button class="bt pr" data-act="guide:' + (i + 1) + '">Next</button>' : '<button class="bt pr" data-act="gend:review">Give feedback</button>') + '<button class="bt" data-act="gend:x">End walk-through</button></div>';
+      (i > 0 ? '<button class="bt" data-act="guide:' + (i - 1) + '">Back</button>' : "") + (i < GUIDE.length - 1 ? '<button class="bt pr" data-act="guide:' + (i + 1) + '">Next</button>' : "") + '<button class="bt' + (i < GUIDE.length - 1 ? "" : " pr") + '" data-act="gend:x">End walk-through</button></div>';
     g.classList.add("on"); if (i === 1) toDetails();
   }
   function endGuide(to) { $("#guide").classList.remove("on"); document.body.classList.remove("guiding"); S.guide = null; if (to && to !== "x") { S.view = to; show(); window.scrollTo(0, 0); } }
@@ -800,9 +749,9 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
     var done = HC.at >= CHECKS.length, sym = { ok: "\u2713", fix: "\u2713", man: "!" };
     return '<div class="g g84 lo"><div class="card">' + ch("Check everything and fix what it can", "", '<button class="bt pr" data-act="hc:run"' + (HC.running ? " disabled" : "") + ">" + (done ? "Run again" : HC.running ? "Checking..." : "Run check and fix") + "</button>") +
       CHECKS.map(function (c, i) { var st = i < HC.at ? c[1] : i === HC.at ? "run" : ""; return '<div class="hc ' + st + '"><span class="st">' + (i < HC.at ? sym[c[1]] : "") + "</span><div><b>" + c[0] + '</b><span class="sm">' + (i < HC.at ? c[2] : i === HC.at ? "Checking..." : "Waiting") + "</span></div>" + (i < HC.at ? pill(c[1] === "ok" ? "OK" : c[1] === "fix" ? "Fixed" : "Needs a person", c[1] === "ok" ? "ok" : c[1] === "fix" ? "info" : "bad") : "") + "</div>"; }).join("") + "</div>" +
-      '<div class="stk">' + (done ? '<div class="card"><p style="margin-bottom:10px"><b>7 fine, 2 fixed automatically, 1 needs a person.</b></p><textarea id="hcout" readonly aria-label="Check report">' + esc(hcReport()) + '</textarea><div class="chips" style="margin-top:12px">' + bt("hcsend:x", "Send this report") + bt("hccopy:x", "Copy report") + "</div></div>" : "") +
+      '<div class="stk">' + (done ? '<div class="card"><p style="margin-bottom:10px"><b>7 fine, 2 fixed automatically, 1 needs a person.</b></p><textarea id="hcout" readonly aria-label="Check report">' + esc(hcReport()) + '</textarea><div class="chips" style="margin-top:12px">' + bt("hccopy:x", "Copy report") + "</div></div>" : "") +
       '<div class="card">' + ch("How this works") + '<p>Anyone on staff can press the button. It runs through every part of the website and back end, fixes the common faults by itself, and says plainly what a person still has to do.</p><p style="margin:10px 0">The same check also runs by itself every morning and every night.</p><p class="sm">This run uses sample results. The live website already has a real one: open <a class="lnk" href="help.html">Help and fix</a>.</p></div>' +
-      '<div class="card">' + ch("Reset this preview") + '<p class="sm" style="margin-bottom:12px">Puts every sample job, tender and permit back the way it started. Your review answers are kept.</p>' + bt("reset:x", "Reset the preview") + "</div></div></div>";
+      '<div class="card">' + ch("Reset this preview") + '<p class="sm" style="margin-bottom:12px">Puts every sample job, tender and permit back the way it started.</p>' + bt("reset:x", "Reset the preview") + "</div></div></div>";
   };
   function hcRun() { HC.running = true; HC.at = 0; show(); var t = setInterval(function () { HC.at++; if (HC.at >= CHECKS.length) { clearInterval(t); HC.running = false; logIt("System check run: 2 fixed, 1 needs a person"); } if (S.view === "health") show(); }, 420); }
   function gate(n) {
@@ -819,17 +768,17 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
     people: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M17 11a3 3 0 1 0 0-6M17 14c2.5.3 4 2.4 4 6", plant: "M3 17h13V8H3zM16 11h3l2 3v3h-5M7 19.5a1.5 1.5 0 1 0 0-3M18 19.5a1.5 1.5 0 1 0 0-3",
     safety: "M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6zM9 12l2 2 4-4", permits: "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5zM12 15v2", docs: "M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5",
     reports: "M4 20h16M7 16v-5M12 16V6M17 16v-8", web: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", settings: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2",
-    built: "M5 12l4 4 10-10M4 20h16", review: "M4 5h16v11H10l-5 4v-4H4z", golive: "M5 5h14v14H5zM8 12l3 3 5-6", extras: "M12 5v14M5 12h14", health: "M3 12h4l2-5 4 10 2-5h6" };
+    built: "M5 12l4 4 10-10M4 20h16", health: "M3 12h4l2-5 4 10 2-5h6" };
   var NAV = [["Overview", [["dash", "Dashboard", 0]]], ["Win work", [["enq", "Enquiries", 1], ["pipe", "Tenders and pipeline", 0], ["clients", "Clients", 0]]],
     ["Deliver", [["jobs", "Jobs", 0], ["sched", "Crew schedule", 0], ["faults", "Breakdowns and on-call", 0], ["assets", "Maintenance", 0]]],
     ["People and plant", [["people", "Workforce and tickets", 0], ["plant", "Plant and test gear", 0]]], ["Safety and compliance", [["safety", "Safety", 0], ["permits", "Permits and isolations", 0], ["docs", "Licences and insurance", 0]]],
     ["Insights", [["reports", "Reports", 0], ["web", "Website and app", 1]]], ["Admin", [["settings", "Settings and access", 1]]],
-    ["For this preview", [["built", "What is built", 2], ["review", "Review and feedback", 2], ["golive", "What we need and costs", 2], ["extras", "Extra options", 2], ["health", "System check", 2]]]];
+    ["For this preview", [["built", "What is built", 2], ["health", "System check", 2]]]];
   var INFO = { dash: "Everything that matters this morning, on one screen.", enq: "Every website and app enquiry, sorted so the important ones are seen first.", pipe: "Every tender from first contact to award.", clients: "Who Mega works for. The priority flag for important clients is already built.",
     jobs: "Every live job across tunnels, mines, rail, water, solar, hospitals and more.", sched: "Which crew is on which job, day and night.", faults: "Live breakdowns from the 24/7 line, with response times. The on-call roster and fault routing are already built.", assets: "Client equipment Mega maintains, and when each test is due.",
     people: "Who is where, hours worked, and every ticket and licence with its expiry date.", plant: "Cable trailers, winders, vehicles and test gear.", safety: "Hazards, near misses, inspections and toolbox talks.", permits: "High-voltage access permits, isolations, rail possessions and more.",
-    docs: "Company licences, insurance and prequalification, with expiry reminders.", reports: "Board-level numbers, ready to export.", web: "What visitors do on the website and app.", settings: "Email routing, staff roles, switchable options and the full activity log.", search: "Search across jobs, tenders, enquiries and people.", review: "Tell us what to keep, change or drop. It is already filled in, so only change what you disagree with.",
-    built: "What is ready to switch on today, and what gets built once Mega chooses it.", golive: "What Mega needs to supply, and what it costs to run.", extras: "More things we can add. Tick what you like.", health: "One button that checks the whole system and fixes what it can." };
+    docs: "Company licences, insurance and prequalification, with expiry reminders.", reports: "Board-level numbers, ready to export.", web: "What visitors do on the website and app.", settings: "Email routing, staff roles, switchable options and the full activity log.", search: "Search across jobs, tenders, enquiries and people.",
+    built: "What is ready to switch on today, and what gets built once Mega chooses it.", health: "One button that checks the whole system and fixes what it can." };
   function title(v) { var t = "Search"; NAV.forEach(function (g) { g[1].forEach(function (n) { if (n[0] === v) t = n[1]; }); }); return t; }
   function built(v) { var b = 0; NAV.forEach(function (g) { g[1].forEach(function (n) { if (n[0] === v) b = n[2]; }); }); return b; }
   function nav() {
@@ -874,11 +823,7 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
     else if (k === "guide") guide(Number(x));
     else if (k === "gend") endGuide(x);
     else if (k === "role") { S.role = x; $("#role").value = x; marks(); $("#gate").classList.add("hide"); if (!can(S.view)) S.view = "dash"; show(); toast("Viewing as " + ROLES[x][0]); }
-    else if (k === "rvsend") sendText(rvText(), "Sent. Thank you.");
-    else if (k === "rvcopy") copyText(rvText());
-    else if (k === "rvclear") { RV = {}; saveRV(); show(); toast("Cleared"); }
     else if (k === "hc") { if (!HC.running) hcRun(); }
-    else if (k === "hcsend") sendText(hcReport(), "Report sent.");
     else if (k === "hccopy") copyText(hcReport());
     else if (k === "reset") location.reload();
     else if (k === "job") drawer(x);
@@ -910,8 +855,6 @@ textarea{width:100%;min-height:64px;border:1px solid var(--edge);border-radius:v
   $("#role").innerHTML = Object.keys(ROLES).map(function (r) { return '<option value="' + r + '">' + (matchMedia("(max-width:600px)").matches ? "" : "View as: ") + ROLES[r][0] + "</option>"; }).join("");
   if (matchMedia("(max-width:1239px)").matches) $("#q").placeholder = "Search";
   $("#role").addEventListener("change", function (e) { S.role = e.target.value; marks(); if (!can(S.view)) S.view = "dash"; show(); toast("Viewing as " + ROLES[S.role][0]); });
-  function rvChange(e) { var k = e.target.dataset && e.target.dataset.rv; if (!k) return; RV[k] = e.target.type === "checkbox" ? (e.target.checked ? 1 : 0) : e.target.value; saveRV(); var o = $("#rvout"); if (o) o.value = rvText(); }
-  document.addEventListener("change", rvChange); document.addEventListener("input", rvChange);
   show(); gate(1);
   /* enquiry-loop: opened from a form receipt (?from=form): go straight to the newest request from this device */
   if (MINE && /[?&]from=form\b/.test(location.search)) {

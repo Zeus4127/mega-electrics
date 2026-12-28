@@ -140,7 +140,7 @@
   /* ---------- footer: newsletter row, Cookies and Cookie settings links ---------- */
   function footer() {
     var lic = CONFIG.qldLicence;
-    if (lic.number && lic.name) document.querySelectorAll(".tbc-clean").forEach(function (e) {
+    if (lic.number && lic.name) document.querySelectorAll(".lic-note").forEach(function (e) {
       if (e.textContent.trim() === "Licence numbers on request.") e.textContent = " QLD electrical contractor licence " + lic.number + ". NSW and VIC licence numbers on request.";
     });
     var legal = document.querySelector("footer .legal"); if (!legal) return;

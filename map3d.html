@@ -12,7 +12,8 @@
       .m3-tabs { position: absolute; right: 12px; top: 12px; z-index: 5; display: flex; gap: 6px; }
       .m3-tabs button { font: 600 14px Inter, system-ui, sans-serif; color: #fff; background: rgba(24,40,76,.9); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer; }
       .m3-tabs button[aria-pressed="true"] { background: #fa842d; border-color: #fa842d; color: #18284c; }
-      .m3-panel { position: absolute; left: 12px; bottom: 12px; z-index: 6; width: min(360px, calc(100% - 24px)); max-height: 60%; overflow: auto; background: #fff; color: #2d2929; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35); padding: 14px 16px; }
+      *, *::before, *::after { box-sizing: border-box; }
+      .m3-panel { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 6; width: auto; max-width: 360px; max-height: 60%; overflow: auto; background: #fff; color: #2d2929; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35); padding: 14px 16px; }
       .m3-panel[hidden] { display: none; }
       .m3-panel h2 { margin: 0 30px 8px 0; font: 700 18px Sora, Inter, sans-serif; color: #18284c; }
       .m3-panel ul { list-style: none; margin: 0; padding: 0; }
