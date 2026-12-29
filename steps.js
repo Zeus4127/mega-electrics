@@ -1,4 +1,4 @@
-/* Long question and checklist pages: one topic at a time, split into short parts.
+/* Long question and multi-part pages: one topic at a time, split into short parts.
    Everything stays on the page, so saved answers, copying, Excel download and printing work as before. */
 (function () {
   var me = document.currentScript, names = me.dataset.names.split("|"), itemSel = me.dataset.items, main = document.querySelector("main");
@@ -75,7 +75,7 @@
   }
   addEventListener("hashchange", hash);
   document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && a.getAttribute("href") === location.hash) hash(); });
-  var list = document.getElementById("list"); if (list) new MutationObserver(show).observe(list, { childList: true }); // the checklist redraws after each tick
+  var list = document.getElementById("list"); if (list) new MutationObserver(show).observe(list, { childList: true }); // the list redraws after each tick
   var w = innerWidth; addEventListener("resize", function () { if (innerWidth !== w) { w = innerWidth; show(); } });
   show(); hash(); if (document.fonts) document.fonts.ready.then(function () { cache = {}; show(); });
 })();

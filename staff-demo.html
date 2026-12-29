@@ -85,7 +85,9 @@ h2{font:600 16px/1.35 var(--fd);color:var(--head);letter-spacing:-.005em}h3{font
 .pill.dot::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 
 /* rows */
-.at{display:flex;align-items:center;gap:13px;width:100%;min-height:62px;padding:8px 6px;border:0;border-top:1px solid var(--line);background:none;text-align:left}.at:hover{background:var(--soft)}.at div{flex:1;min-width:0}.at b,.at .sm{display:block}.at>svg{color:var(--muted)}.at.on{background:var(--blue-l)}.at.on .sm{color:var(--ink)}
+.at{display:flex;align-items:center;gap:13px;width:100%;min-height:62px;padding:8px 6px;border:0;border-top:1px solid var(--line);background:none;text-align:left}.at:hover{background:var(--soft)}.at div{flex:1;min-width:0}.at b,.at .sm{display:block}.at>svg{color:var(--muted)}.at.on{background:var(--blue-l);box-shadow:inset 4px 0 0 var(--orange)}.at.on .sm{color:var(--ink)}
+.notes-list{display:grid;gap:8px;margin-top:4px}.note-item{background:var(--soft);border:1px solid var(--line);border-radius:var(--r2);padding:9px 12px;font-size:var(--fs2)}.note-item small{display:block;margin-bottom:2px}
+.draft-box{background:var(--soft);border:1px solid var(--edge);border-left:4px solid var(--blue);border-radius:var(--r2);padding:12px 14px;display:grid;gap:8px}.draft-box textarea{min-height:104px;background:var(--card)}
 .ats{display:grid;margin:0 -6px}.nohd{margin:-7px -11px 0}.nohd .at{padding:9px 11px}.nohd .at:first-child,.nohd .on,.nohd .on+.at{border-color:transparent}.nohd .on{border-radius:var(--r2)}.ats.fill{flex:1;grid-auto-rows:1fr}
 .feed li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);line-height:1.4}.feed time{color:var(--muted);font-size:var(--fs2);line-height:21px}
 .fx .ck{flex:1 0 auto}.ck{display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}.ck b,.ck .sm{display:block}input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--blue)}
@@ -203,7 +205,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
 @media(max-width:899px){#side{padding-top:calc(14px + var(--sat));padding-bottom:var(--sab)}}
 @media(max-width:700px){.top{padding-left:max(12px,var(--sal));padding-right:max(12px,var(--sar))}}
 </style></head><body>
-<div class="demo">Design preview of the Mega staff back end. Every company, person, number and dollar amount here is made up. Nothing is saved or sent. <a href="field-demo.html">Try a field record with no signal</a> or <a href="start.html">go back to the tour</a>.</div>
+<div class="demo">Design preview of the Mega staff back end. Every company, person, number and dollar amount here is made up. Nothing is saved or sent. <a href="index.html#contact">Try the guided quote &amp; RFQ form</a> or <a href="start.html">go back to the tour</a>.</div>
 <div class="app">
 <aside id="side" aria-label="Sections"><div class="brand"><img src="brand/logo-mark.png" alt=""><div>ELECTRICS<small>Operations console</small></div></div><nav id="nav"></nav>
 <div class="legend"><p><i class="b"></i>Built and tested, ready to switch on</p><p><i></i>Design preview, built after sign-off</p></div></aside>
@@ -238,7 +240,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
   var JOBS = [
     { id: "J-2611", n: "TBM launch site power, Portal 2", c: "Riverside Tunnel Alliance", s: "tun", st: "QLD", kv: "22 kV", pm: "A. Rahimi", v: 8.4e6, p: 62, b: 58, h: "ok", crew: 14, ms: "Energise kiosk 3", due: 9 },
     { id: "J-2608", n: "Longwall 11 kV reticulation upgrade", c: "Kooramba Coal", s: "min", st: "QLD", kv: "11 kV", pm: "S. Whitlock", v: 5.1e6, p: 41, b: 49, h: "risk", crew: 9, ms: "Shutdown window 2", due: 5 },
-    { id: "J-2604", n: "Pump station 4 switchroom and VSDs", c: "Northgate Water", s: "wat", st: "QLD", kv: "415 V", pm: "J. Petrakis", v: 2.2e6, p: 78, b: 74, h: "ok", crew: 6, ms: "Factory test of MCC", due: 12 },
+    { id: "J-2604", n: "Pump station 4 switchroom and VSDs", c: "Northgate Water", s: "wat", st: "QLD", kv: "415 V", pm: "J. Petrakis", v: 2.2e6, p: 78, b: 74, h: "ok", crew: 6, ms: "Workshop inspection of MCC", due: 12 },
     { id: "J-2599", n: "Sewage treatment plant aeration blowers", c: "Bayside Utilities", s: "sew", st: "VIC", kv: "LV", pm: "M. Okonkwo", v: 1.6e6, p: 88, b: 91, h: "risk", crew: 4, ms: "Commissioning", due: 3 },
     { id: "J-2596", n: "Backbone fibre, 48 km trench and haul", c: "Outback Link Networks", s: "fib", st: "NSW", kv: "Fibre", pm: "T. Vuong", v: 3.3e6, p: 35, b: 31, h: "ok", crew: 11, ms: "Splice section C", due: 16 },
     { id: "J-2593", n: "Traction substation fit-out, Stage 2", c: "Harbour Line Rail Alliance", s: "rail", st: "NSW", kv: "33 kV", pm: "A. Rahimi", v: 11.8e6, p: 54, b: 55, h: "ok", crew: 18, ms: "Rail possession 14", due: 7 },
@@ -248,7 +250,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
     { id: "J-2581", n: "Crushing season shutdown, mill drives", c: "Coral Coast Sugar", s: "sug", st: "QLD", kv: "3.3 kV", pm: "S. Whitlock", v: 1.4e6, p: 93, b: 88, h: "pc", crew: 2, ms: "Defects walk", due: 2 },
     { id: "J-2578", n: "120 MW solar farm, 33 kV collector", c: "Bluegum Renewables", s: "sol", st: "NSW", kv: "33 kV", pm: "J. Petrakis", v: 14.2e6, p: 47, b: 52, h: "risk", crew: 22, ms: "String testing block 6", due: 6 },
     { id: "J-2575", n: "20 MW data hall, containerised miners", c: "Hashline Data", s: "btc", st: "QLD", kv: "22 kV", pm: "D. Marsh", v: 6.6e6, p: 29, b: 27, h: "ok", crew: 10, ms: "Transformer delivery", due: 14 },
-    { id: "J-2572", n: "132 kV feeder bay and cable joints", c: "Eastern Grid Services", s: "hv", st: "QLD", kv: "132 kV", pm: "A. Rahimi", v: 9.3e6, p: 58, b: 57, h: "ok", crew: 12, ms: "Sheath testing", due: 8 },
+    { id: "J-2572", n: "33 kV feeder bay and cable joints", c: "Eastern Grid Services", s: "hv", st: "QLD", kv: "33 kV", pm: "A. Rahimi", v: 9.3e6, p: 58, b: 57, h: "ok", crew: 12, ms: "Sheath testing", due: 8 },
     { id: "J-2569", n: "Essential power and generator changeover", c: "Eastfield Private Hospital", s: "hos", st: "VIC", kv: "11 kV", pm: "M. Okonkwo", v: 4.4e6, p: 64, b: 71, h: "late", crew: 8, ms: "Night changeover 3", due: -2 },
     { id: "J-2566", n: "Mill and camp power, expat crew rotation", c: "Moro Ridge Gold, PNG", s: "os", st: "INT", kv: "11 kV", pm: "S. Whitlock", v: 7.9e6, p: 38, b: 36, h: "ok", crew: 16, ms: "Rotation 5 fly-in", due: 11 },
     { id: "J-2563", n: "Primary crusher feed and conveyors", c: "Ironbark Quarries", s: "qua", st: "NSW", kv: "LV", pm: "T. Vuong", v: 1.2e6, p: 81, b: 79, h: "ok", crew: 4, ms: "Belt 3 commissioning", due: 13 },
@@ -310,7 +312,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
   })();
   var PEOPLE = [
     { n: "A. Rahimi", r: "Project manager", st: "QLD", at: "J-2611", hrs: 46, t: [["HV switching", 210], ["First aid and LVR", 44]] },
-    { n: "B. Tanaka", r: "HV cable jointer", st: "QLD", at: "J-2572", hrs: 52, t: [["Cable jointer 132 kV", 380], ["Confined space", 12], ["Working at heights", 160]] },
+    { n: "B. Tanaka", r: "HV cable jointer", st: "QLD", at: "J-2572", hrs: 52, t: [["HV cable jointer (33 kV)", 380], ["Confined space", 12], ["Working at heights", 160]] },
     { n: "C. O'Dwyer", r: "Leading hand", st: "QLD", at: "J-2608", hrs: 61, t: [["Mining induction", 25], ["HV switching", 95], ["First aid and LVR", -6]] },
     { n: "D. Marsh", r: "Project manager", st: "QLD", at: "J-2575", hrs: 44, t: [["First aid and LVR", 130]] },
     { n: "E. Papadakis", r: "Electrician", st: "NSW", at: "J-2593", hrs: 48, t: [["Rail industry worker card", 18], ["Working at heights", 240], ["EWP", 300]] },
@@ -478,15 +480,32 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
       var f = S.enqF; return (e.st ? inR(e.st) : true) && (f === "All" ? e.status !== "Held as spam" : f === "Open" ? e.status === "New" || e.status === "Assigned" : f === "Must look at" ? e.must && (e.status === "New" || e.status === "Assigned") : e.status === f); });
     if (S.enq == null && rows[0] && matchMedia("(min-width:900px)").matches) S.enq = rows[0].id;   /* on a laptop the first enquiry is already open beside the list */
     var e = ENQ.filter(function (x) { return x.id === S.enq; })[0], det = "";
-    if (e) det = '<div class="card det"><div><span class="sm">' + esc(e.ref) + " · " + ago(e.h) + " · " + esc(e.kind) + " · " + esc(e.st || "No state") + '</span><div class="ch" style="margin:4px 0 2px"><h2>' + esc(e.name) + "</h2>" + (e.must ? pill("Tier 1 client", "or") : "") + "</div><p>" + esc(e.c || "Private enquiry") + '</p><p class="sm">' + esc(e.ph || "No phone") + " · " + esc(e.email) + '</p></div><p class="q">' + esc(e.msg) + "</p>" +
-      (e.ai ? '<div class="ai"><b>AI summary</b> (check before acting): ' + esc(e.ai) + "<br><b>Suggested urgency:</b> " + esc(e.urg) + "</div>" : "") +
-      '<div class="chips">' + bt("eas:me", "Assign to me", "pr") + bt("etn:x", "Turn into a tender") + bt("say:Reply drafted (nothing sent)", "Draft reply") + (e.status === "Held as spam" ? bt("est:New", "Not spam") : "") + "</div>" +
-      '<h3>Status</h3><div class="chips pick">' + ["New", "Assigned", "Quoted", "Won", "Lost", "Closed"].map(function (s) { return bt("est:" + s, s, e.status === s ? "on" : ""); }).join("") + "</div>" +
-      '<p class="sm">Assigned to: <b>' + esc(e.who || "Nobody yet") + '</b></p><textarea aria-label="Note" placeholder="Add a note for the team"></textarea><div>' + bt("say:Note saved", "Save note") + "</div></div>";
+    var oe = openEnq(), spamCount = ENQ.filter(function (x) { return x.status === "Held as spam"; }).length;
+    var kstrip = ks([
+      ["Open in inbox", oe.length, "ready for action"],
+      ["Must look at", oe.filter(function (x) { return x.must; }).length, "Tier 1 priority", "", oe.some(function (x) { return x.must; }) ? "bad" : ""],
+      ["Urgent faults", oe.filter(function (x) { return x.urgent; }).length, "24/7 dispatch watch"],
+      ["Held as spam", spamCount, "Tier 1 never blocked"]
+    ]);
+    if (e) {
+      var notesHtml = (e.notes && e.notes.length)
+        ? '<h3>Team notes (' + e.notes.length + ')</h3><div class="notes-list">' + e.notes.map(function (n) { return '<div class="note-item"><small>' + esc(n.who) + " · " + esc(n.at) + "</small>" + esc(n.text) + "</div>"; }).join("") + "</div>"
+        : "";
+      var draftHtml = e.draftOpen
+        ? '<div class="draft-box"><b>Draft reply (preview only — nothing is sent)</b><textarea id="enqDraft" aria-label="Draft reply">' + esc(e.draftText || ("Hi " + e.name + ",\n\nThanks for contacting Mega Electrics regarding " + e.ref + ". Our " + (e.st || "operations") + " team has received your enquiry and will follow up shortly.\n\nFor urgent 24/7 electrical breakdowns, please call 1300 090 797 immediately.\n\nRegards,\nMega Electrics")) + '</textarea><div class="chips">' + bt("ecopy:x", "Copy draft", "pr") + bt("edraft:close", "Hide draft") + "</div></div>"
+        : "";
+      det = '<div class="card det"><div><span class="sm">' + esc(e.ref) + " · " + ago(e.h) + " · " + esc(e.kind) + " · " + esc(e.st || "No state") + '</span><div class="ch" style="margin:4px 0 2px"><h2>' + esc(e.name) + "</h2>" + (e.must ? pill("Tier 1 client", "or") : "") + "</div><p>" + esc(e.c || "Private enquiry") + '</p><p class="sm">' + esc(e.ph || "No phone") + " · " + esc(e.email) + '</p></div><p class="q">' + esc(e.msg) + "</p>" +
+        (e.ai ? '<div class="ai"><b>AI summary</b> (check before acting): ' + esc(e.ai) + "<br><b>Suggested urgency:</b> " + esc(e.urg) + "</div>" : "") +
+        '<div class="chips">' + bt("eas:me", "Assign to me", "pr") + bt("etn:x", "Turn into a tender") + bt("edraft:open", e.draftOpen ? "Draft open" : "Draft reply") + (e.status === "Held as spam" ? bt("est:New", "Not spam") : "") + "</div>" +
+        draftHtml +
+        '<h3>Status</h3><div class="chips pick">' + ["New", "Assigned", "Quoted", "Won", "Lost", "Closed"].map(function (s) { return bt("est:" + s, s, e.status === s ? "on" : ""); }).join("") + "</div>" +
+        '<p class="sm">Assigned to: <b>' + esc(e.who || "Nobody yet") + "</b></p>" + notesHtml +
+        '<textarea id="enqNoteInput" aria-label="Note" placeholder="Add a note for the team (preview only)"></textarea><div>' + bt("enote:save", "Save note") + "</div></div>";
+    }
     var wide = matchMedia("(min-width:900px)").matches;
-    return '<div class="card tabbar"><div class="tabs">' + F.map(function (f) { return bt("ef:" + f, f, S.enqF === f ? "on" : ""); }).join("") + '</div></div><div class="split"><div class="stk"><div class="card"><div class="ats nohd">' +
+    return kstrip + '<div class="card tabbar"><div class="tabs">' + F.map(function (f) { return bt("ef:" + f, f, S.enqF === f ? "on" : ""); }).join("") + '</div></div><div class="split"><div class="stk"><div class="card"><div class="ats nohd">' +
       (rows.map(function (r) { return '<button class="at' + (S.enq === r.id ? " on" : "") + '" data-act="eo:' + r.id + '"><span class="ic ' + (r.must ? "bad" : r.urgent ? "warn" : "") + '">' + ico(r.kind.indexOf("Fault") ? "enq" : "faults") + "</span><div><b>" + esc(r.c || r.name) + (r.must ? " " + pill("Must look at", "bad") : r.urgent ? " " + pill("Urgent", "warn") : "") + '</b><span class="sm">' + esc(r.ref) + " · " + esc(r.kind) + " · " + esc(r.st || "-") + " · " + ago(r.h) + " · " + esc(r.who || "Not assigned") + "</span></div>" + pill(r.status, r.status === "Won" ? "ok" : r.status === "New" ? "info" : "") + "</button>"; }).join("") || '<div class="empty"><span class="ic">' + ico("enq") + "</span><p>Nothing here.</p></div>") +
-      '</div><p class="note">Pick an enquiry to read it, assign it or change its status. Tier 1 clients are flagged automatically and can never be held as spam.</p></div>' + (wide ? '<div class="card fx">' + ch("Enquiries per week", "last 8 weeks") + perWeek() + "</div>" : "") + "</div>" + (det || (wide ? '<div class="card empty"><span class="ic">' + ico("enq") + "</span><p>Nothing here.</p></div>" : "")) + "</div>";
+      '</div><p class="note">Action Inbox preview: pick an enquiry to triage, assign, add notes, draft a reply, or convert to a tender. Tier 1 clients are flagged automatically and never held as spam.</p></div>' + (wide ? '<div class="card fx">' + ch("Enquiries per week", "last 8 weeks") + perWeek() + "</div>" : "") + "</div>" + (det || (wide ? '<div class="card empty"><span class="ic">' + ico("enq") + "</span><p>Pick an item from the Action Inbox to view details.</p></div>" : "")) + "</div>";
   };
   V.pipe = function () {
     var pp = PIPE.filter(function (p) { return inR(p.st); });
@@ -502,7 +521,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
     var all = rows.map(function (n) { return m[n]; }), t1 = function (c) { return c.v + c.pv > 6e6; };
     return ks([["Tier 1", all.filter(t1).length, "clients"], ["Open jobs", sum(all, function (c) { return c.jobs; })], ["Work in hand", money(sum(all, function (c) { return c.v; }))], ["Tenders in play", money(sum(all, function (c) { return c.pv; }))]]) +
       '<div class="card">' + ch(rows.length + " clients", "Tier 1 clients are flagged on every enquiry and escalated after 15 minutes") + table([["Client", "c-n"], ["Sector", "c-e2"], ["Tier", "c-w1"], ["Open jobs", "r c-i"], ["Work in hand", "r c-i"], ["Tenders in play", "r c-i"], ["", "r c-x"]], rows.map(function (n) { var c = m[n];
-      return ["<b>" + esc(n) + "</b>", SEC[c.s], t1(c) ? pill("Tier 1", "or") : pill("Tier 2"), "<b>" + c.jobs + "</b>", c.v ? "<b>" + money(c.v) + "</b>" : "-", c.pv ? "<b>" + money(c.pv) + "</b>" : "-", bt("say:Client record opens here", "Open")]; }), "cl-t") + "</div>";
+      return ["<b>" + esc(n) + "</b>", SEC[c.s], t1(c) ? pill("Tier 1", "or") : pill("Tier 2"), "<b>" + c.jobs + "</b>", c.v ? "<b>" + money(c.v) + "</b>" : "-", c.pv ? "<b>" + money(c.pv) + "</b>" : "-", bt("cli:" + encodeURIComponent(n), "Open")]; }), "cl-t") + "</div>";
   };
   V.sched = function () {
     var d0 = new Date(now), mon = (d0.getDay() + 6) % 7, heads = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -520,15 +539,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
   V.faults = function () {
     var fs = FAULTS.filter(function (f) { return inR(f.st); }), main = 0;
     return '<div class="g g2">' + fs.map(function (f) { var open = f.step < 4, left = Math.round(f.sla - f.h * 60), wait = open && f.resp == null;
-      return { w: wait ? 0 : open ? 1 : 2, h: '<div class="card fc">' + ch(esc(f.c), "", open ? pill(f.resp == null ? (left > 0 ? left + " min to respond" : "Response overdue") : "Responded in " + f.resp + " min", f.resp == null ? (left > 15 ? "warn" : "bad") : "ok") : pill("Restored", "ok")) + "<p><b>" + esc(f.issue) + '</b></p><p class="sm">' + f.ref + " · " + esc(f.site) + " · logged " + ago(f.h) + " · " + esc(f.tech) + '</p><div class="steps">' + FSTEP.map(function (s, k) { return '<i class="' + (k < f.step ? "d" : "") + '" title="' + s + '"></i>'; }).join("") + '</div><div class="gr"><span>' + FSTEP[f.step - 1] + "</span>@@" + bt("say:Calling the technician", "Call tech") + "</div></div>", b: open ? ["fs:" + FAULTS.indexOf(f), "Mark: " + FSTEP[f.step]] : null }; })
+      return { w: wait ? 0 : open ? 1 : 2, h: '<div class="card fc">' + ch(esc(f.c), "", open ? pill(f.resp == null ? (left > 0 ? left + " min to respond" : "Response overdue") : "Responded in " + f.resp + " min", f.resp == null ? (left > 15 ? "warn" : "bad") : "ok") : pill("Restored", "ok")) + "<p><b>" + esc(f.issue) + '</b></p><p class="sm">' + f.ref + " · " + esc(f.site) + " · logged " + ago(f.h) + " · " + esc(f.tech) + '</p><div class="steps">' + FSTEP.map(function (s, k) { return '<i class="' + (k < f.step ? "d" : "") + '" title="' + s + '"></i>'; }).join("") + '</div><div class="gr"><span>' + FSTEP[f.step - 1] + "</span>@@" + bt("say:Preview only — would dial " + f.tech + " (live 24/7 line: 1300 090 797)", "Call tech") + "</div></div>", b: open ? ["fs:" + FAULTS.indexOf(f), "Mark: " + FSTEP[f.step]] : null }; })
       .sort(function (a, b) { return a.w - b.w; }).map(function (x) { return x.h.replace("@@", x.b ? bt(x.b[0], x.b[1], main++ ? "" : "pr") : ""); }).join("") + "</div>" +
       '<div class="card">' + ch("24/7 on-call roster", "first in the list is called first") + table([["Who", "c-n"], ["Phone", "c-e2"], ["Area", "c-i"], ["Order", "c-i"]], ROSTER.filter(function (r) { return inR(r[2]); }).map(function (r) { return ["<b>" + r[0] + "</b>", r[1], REG(r[2]), r[3]]; }), "ro-t") + "</div>";
   };
   V.assets = function () {
     var n = function (f) { return ASSETS.filter(f).length; };
     return ks([["Pass", n(function (a) { return a[5] === "Pass"; }), "of " + ASSETS.length + " tests"], ["Needs attention", n(function (a) { return a[5] !== "Pass"; }), "Fault open, failed test or hot joints", "", "bad"], ["Expired", n(function (a) { return a[4] < 0; }), "test date passed", "", "bad"], ["Next due", n(function (a) { return a[4] >= 0 && a[4] <= 30; }), "within 30 days"]]) +
-      '<div class="card">' + ch("Client equipment under maintenance", "test and inspection dates") + table([["Client", "c-c"], ["Site", "c-si"], ["Equipment", "c-e"], ["Last tested", "c-l"], ["Next due", "c-d"], ["Result", "c-r"], ["", "c-x r"]], ASSETS.map(function (a) {
-      return ["<b>" + esc(a[0]) + "</b>", esc(a[1]), esc(a[2]), day(-a[3]), exp(a[4]), pill(a[5], (a[5] === "Pass" ? "ok" : "bad") + " dot"), bt("say:Test booked", "Book test")]; }), "at-t") + '<p class="note">Clients on a maintenance contract can be given their own view of this list.</p></div>';
+      '<div class="card">' + ch("Client equipment under maintenance", "test and inspection dates") + table([["Client", "c-c"], ["Site", "c-si"], ["Equipment", "c-e"], ["Last tested", "c-l"], ["Next due", "c-d"], ["Result", "c-r"], ["", "c-x r"]], ASSETS.map(function (a, i) {
+      return ["<b>" + esc(a[0]) + "</b>", esc(a[1]), esc(a[2]), day(-a[3]), exp(a[4]), pill(a[6] ? "Test booked" : a[5], (a[6] ? "info" : a[5] === "Pass" ? "ok" : "bad") + " dot"), a[6] ? '<button class="bt" disabled>Booked</button>' : bt("ab:" + i, "Book test")]; }), "at-t") + '<p class="note">Clients on a maintenance contract can be given their own view of this list.</p></div>';
   };
   V.people = function () {
     var ps = PEOPLE.filter(function (p) { return inR(p.st); }), tk = function (f) { return sum(ps, function (p) { return p.t.filter(f).length; }); };
@@ -560,7 +579,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
     var groups = {}; DOCS.forEach(function (d) { (groups[d[0]] = groups[d[0]] || []).push(d); });
     var n = function (f) { return DOCS.filter(f).length; };
     return ks([["Documents", DOCS.length, Object.keys(groups).length + " groups"], ["Expired", n(function (d) { return d[2] < 0; }), "renew first", "", "bad"], ["Expires within 30 days", n(function (d) { return d[2] >= 0 && d[2] <= 30; }), "amber in the list"]]) +
-      '<div class="g g2">' + [["Licences", "Prequalification"], ["Insurance", "Certification"]].map(function (side) { return '<div class="stk">' + side.map(function (g) { return '<div class="card">' + ch(g) + table([["Document", "c-n c-w"], ["Expires", "dx"], ["", "r dy c-x"]], groups[g].map(function (d) { return ["<b>" + esc(d[1]) + "</b>", exp(d[2]), bt("say:Certificate sent to the client", "Send")]; }), "dc-t") + "</div>"; }).join("") + "</div>"; }).join("") + '</div><p class="note">One tap sends the current certificate to a client or a prequalification portal. Reminders go out 60, 30 and 7 days before anything expires.</p>';
+      '<div class="g g2">' + [["Licences", "Prequalification"], ["Insurance", "Certification"]].map(function (side) { return '<div class="stk">' + side.map(function (g) { return '<div class="card">' + ch(g) + table([["Document", "c-n c-w"], ["Expires", "dx"], ["", "r dy c-x"]], groups[g].map(function (d) { return ["<b>" + esc(d[1]) + "</b>", exp(d[2]), bt("doc:" + encodeURIComponent(d[1]), "Preview pack")]; }), "dc-t") + "</div>"; }).join("") + "</div>"; }).join("") + '</div><p class="note">In the live system, one tap sends the current certificate pack to a client or prequalification portal. Reminders go out 60, 30 and 7 days before expiry.</p>';
   };
   V.reports = function () {
     var bySec = {}; JOBS.forEach(function (j) { bySec[SEC[j.s]] = (bySec[SEC[j.s]] || 0) + j.v * j.p / 100; });
@@ -778,7 +797,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
     safety: "M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6zM9 12l2 2 4-4", permits: "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5zM12 15v2", docs: "M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5",
     reports: "M4 20h16M7 16v-5M12 16V6M17 16v-8", web: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18", settings: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2",
     built: "M5 12l4 4 10-10M4 20h16", health: "M3 12h4l2-5 4 10 2-5h6" };
-  var NAV = [["Overview", [["dash", "Dashboard", 0]]], ["Win work", [["enq", "Enquiries", 1], ["pipe", "Tenders and pipeline", 0], ["clients", "Clients", 0]]],
+  var NAV = [["Overview", [["dash", "Dashboard", 0]]], ["Win work", [["enq", "Action Inbox", 1], ["pipe", "Tenders and pipeline", 0], ["clients", "Clients", 0]]],
     ["Deliver", [["jobs", "Jobs", 0], ["sched", "Crew schedule", 0], ["faults", "Breakdowns and on-call", 0], ["assets", "Maintenance", 0]]],
     ["People and plant", [["people", "Workforce and tickets", 0], ["plant", "Plant and test gear", 0]]], ["Safety and compliance", [["safety", "Safety", 0], ["permits", "Permits and isolations", 0], ["docs", "Licences and insurance", 0]]],
     ["Insights", [["reports", "Reports", 0], ["web", "Website and app", 1]]], ["Admin", [["settings", "Settings and access", 1]]],
@@ -795,10 +814,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
     box.innerHTML = NAV.map(function (g) { var items = g[1].filter(function (n) { return can(n[0]); }); if (!items.length) return ""; return '<div class="grp">' + g[0] + "</div>" + items.map(function (n) { return '<button class="nv' + (S.view === n[0] ? " on" : "") + '" data-act="go:' + n[0] + '"' + (S.view === n[0] ? ' aria-current="page"' : "") + ">" + ico(n[0]) + n[1] + (counts[n[0]] ? '<span class="ct">' + counts[n[0]] + "</span>" : "") + (n[2] === 2 ? "" : '<i class="' + (n[2] ? "b" : "") + '" title="' + (n[2] ? "Built and tested" : "Design preview") + '"></i>') + "</button>"; }).join(""); }).join("");
     box.scrollTop = y; var on = box.querySelector(".on"); if (on && (on.offsetTop - box.offsetTop < box.scrollTop || on.offsetTop - box.offsetTop + 60 > box.scrollTop + box.clientHeight)) box.scrollTop = on.offsetTop - box.offsetTop - box.clientHeight / 2;
     $("#bellN").textContent = attention().length;
-    $("#dock").innerHTML = [["dash", "Dashboard"], ["enq", "Enquiries"], ["jobs", "Jobs"], ["safety", "Safety"], ["permits", "Permits"]].filter(function (d) { return can(d[0]); }).slice(0, 4).map(function (d) { return '<button data-act="go:' + d[0] + '"' + (S.view === d[0] ? ' class="on" aria-current="page"' : "") + ">" + ico(d[0]) + d[1] + (counts[d[0]] ? "<b>" + counts[d[0]] + "</b>" : "") + "</button>"; }).join("") + '<button data-act="menu:x">' + ico("M4 7h16M4 12h16M4 17h16") + "Menu</button>";
+    $("#dock").innerHTML = [["dash", "Dashboard"], ["enq", "Action Inbox"], ["jobs", "Jobs"], ["safety", "Safety"], ["permits", "Permits"]].filter(function (d) { return can(d[0]); }).slice(0, 4).map(function (d) { return '<button data-act="go:' + d[0] + '"' + (S.view === d[0] ? ' class="on" aria-current="page"' : "") + ">" + ico(d[0]) + d[1] + (counts[d[0]] ? "<b>" + counts[d[0]] + "</b>" : "") + "</button>"; }).join("") + '<button data-act="menu:x">' + ico("M4 7h16M4 12h16M4 17h16") + "Menu</button>";
   }
   /* buttons that belong to the whole page sit in its photo strip */
-  var STRIP = { reports: bt("say:Board report exported", "Export board report", "pr") + bt("say:Spreadsheet exported", "Export to spreadsheet") };
+  var STRIP = { reports: bt("exp:board", "Export board report", "pr") + bt("exp:csv", "Export CSV") };
   function show() {
     nav();
     var m = $("#view"), g = 0; NAV.forEach(function (x, i) { x[1].forEach(function (n) { if (n[0] === S.view) g = i; }); });
@@ -820,6 +839,26 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
     if (!d.classList.contains("open")) drawer.from = document.activeElement;
     d.classList.add("open"); $("#scrim").classList.add("open"); d.scrollTop = 0; d.querySelector(".bt").focus({ preventScroll: true });
   }
+  function clientDrawer(name) {
+    var js = JOBS.filter(function (j) { return j.c === name; }), pp = PIPE.filter(function (p) { return p.c === name; }), eq = ENQ.filter(function (e) { return e.c === name; }), d = $("#drawer");
+    var tot = sum(js, function (j) { return j.v; }), pv = sum(pp.filter(function (p) { return p.g < 4; }), function (p) { return p.v; });
+    d.innerHTML = '<div class="dr-h"><span class="sm">Client record (sample)</span>' + bt("close:x", "Close") + "</div><h2>" + esc(name) + '</h2><div class="chips">' + (tot + pv > 6e6 ? pill("Tier 1 client", "or") : pill("Tier 2 client")) + pill(js.length + " open jobs", "info") + "</div>" +
+      '<dl class="kv" style="margin-top:12px"><dt>Work in hand</dt><dd>' + (tot ? money(tot) : "-") + "</dd><dt>Tenders in play</dt><dd>" + (pv ? money(pv) : "-") + "</dd><dt>Escalation rule</dt><dd>" + (tot + pv > 6e6 ? "Flagged on every enquiry, escalated after 15 min" : "Standard branch SLA") + "</dd></dl>" +
+      "<h3>Active jobs</h3>" + (js.map(function (j) { return '<p class="pr2"><button class="lnk" data-act="job:' + j.id + '">' + esc(j.id + " · " + j.n) + "</button> " + pill(HEALTH[j.h][0], HEALTH[j.h][1] + " dot") + "</p>"; }).join("") || '<p class="sm">No active jobs in this sample.</p>') +
+      "<h3>Tenders in play</h3>" + (pp.map(function (p) { return '<p class="pr2"><span><b>' + esc(p.n) + "</b></span> " + pill(STAGES[p.g], p.g === 4 ? "ok" : "info") + "</p>"; }).join("") || '<p class="sm">No open tenders.</p>') +
+      "<h3>Recent enquiries</h3>" + (eq.map(function (e) { return '<p class="pr2"><button class="lnk" data-act="eo:' + e.id + '">' + esc(e.ref + " · " + e.kind) + "</button> " + pill(e.status) + "</p>"; }).join("") || '<p class="sm">No recent enquiries.</p>');
+    if (!d.classList.contains("open")) drawer.from = document.activeElement;
+    d.classList.add("open"); $("#scrim").classList.add("open"); d.scrollTop = 0; d.querySelector(".bt").focus({ preventScroll: true });
+  }
+  function exportReportCsv(kind) {
+    var q = function (s) { var t = String(s == null ? "" : s); if (/^[=+\-@\t\r\n]/.test(t) || /^[\s\u0000-\u001F]+[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+    var rows = [["Job ID", "Project", "Client", "State", "Voltage", "Value AUD", "Progress %", "Budget %", "Status"]]
+      .concat(JOBS.map(function (j) { return [j.id, j.n, j.c, REG(j.st), j.kv, j.v, j.p, j.b, HEALTH[j.h][0]]; }));
+    var csv = rows.map(function (r) { return r.map(q).join(","); }).join("\r\n");
+    var u = document.createElement("a"); u.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); u.download = kind === "board" ? "mega-board-summary-sample.csv" : "mega-jobs-sample.csv"; document.body.appendChild(u); u.click(); setTimeout(function () { URL.revokeObjectURL(u.href); u.remove(); }, 800);
+    logIt("Exported sample " + (kind === "board" ? "board report" : "spreadsheet") + " CSV");
+    toast("Sample CSV downloaded (preview data)");
+  }
   function closeAll() { var d = $("#drawer"), was = d.classList.contains("open"); d.classList.remove("open"); $("#scrim").classList.remove("open"); $("#side").classList.remove("open"); if (was && drawer.from && drawer.from.isConnected) drawer.from.focus({ preventScroll: true }); }
 
   /* on a phone the details sit under the list, so bring them to the top of the screen */
@@ -839,7 +878,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
     else if (k === "close") closeAll();
     else if (k === "sec") { S.sec = x; show(); }
     else if (k === "ef") { S.enqF = a.slice(1).join(":"); S.enq = null; show(); }
-    else if (k === "eo") { S.enq = Number(x); S.view = "enq"; if (S.enqF !== "All" && S.enqF !== "Held as spam") S.enqF = "All"; if (ENQ[S.enq - 1].status === "Held as spam") S.enqF = "Held as spam"; show(); toDetails(); }
+    else if (k === "eo") { var eq = ENQ.filter(function (q) { return q.id === Number(x); })[0]; if (!eq) return; S.enq = eq.id; S.view = "enq"; if (S.enqF !== "All" && S.enqF !== "Held as spam") S.enqF = "All"; if (eq.status === "Held as spam") S.enqF = "Held as spam"; closeAll(); show(); toDetails(); }
+    else if (k === "enote" && e) { var ni = $("#enqNoteInput"), txt = ni ? ni.value.trim() : ""; if (!txt) { toast("Type a note first"); if (ni) ni.focus(); return; } e.notes = e.notes || []; e.notes.unshift({ who: "Demo manager", at: "Just now", text: txt }); logIt("Note added to " + e.ref); show(); toast("Note added (preview only)"); }
+    else if (k === "edraft" && e) { e.draftOpen = x === "open"; show(); }
+    else if (k === "ecopy" && e) { var dt = $("#enqDraft"); if (dt) { e.draftText = dt.value; copyText(dt.value); } }
+    else if (k === "cli") { clientDrawer(decodeURIComponent(a.slice(1).join(":"))); }
+    else if (k === "ab") { var as = ASSETS[Number(x)]; if (as) { as[6] = 1; logIt("Test booked (preview): " + as[0] + " — " + as[2]); show(); toast("Test booked (preview only)"); } }
+    else if (k === "doc") { var dn = decodeURIComponent(a.slice(1).join(":")); logIt("Prepared certificate preview: " + dn); toast("Certificate pack preview prepared (nothing sent)"); }
+    else if (k === "exp") { exportReportCsv(x); }
     else if (k === "est" && e) { logIt(e.ref + " status changed to " + x); e.status = x; show(); toast("Status changed (not saved)"); }
     else if (k === "eas" && e) { e.who = "Demo manager"; if (e.status === "New") e.status = "Assigned"; logIt(e.ref + " assigned to Demo manager"); show(); toast("Assigned to you"); }
     else if (k === "etn" && e) { PIPE.push({ id: PIPE.length + 1, n: "From enquiry " + e.ref, c: e.c || e.name, s: e.s, st: e.st || "QLD", v: 5e5, pr: 30, g: 0, due: 30, o: "Demo manager" }); logIt(e.ref + " turned into a tender"); S.view = "pipe"; show(); toast("Added to the pipeline as a lead"); }
