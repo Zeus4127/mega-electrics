@@ -156,8 +156,8 @@
     if (val(f, '[name="fax"]') || !f.checkValidity()) return;            // a bot, or the site's own code will ask for the missing parts
     var branch = val(f, '[name="branch"]'), when = val(f, '[name="when"]'), stageLabel = val(f, '[name="stage_label"]'), siteLoc = val(f, '[name="site_location"]');
     var r = record({ kind: "Quote", via: "email", name: val(f, '[name="name"]'), company: val(f, '[name="company"]'), phone: val(f, '[name="phone"]'),
-      email: val(f, '[name="email"]'), service: val(f, '[name="service"]'), branch: branch, st: STATE[branch] || pageState(),
-      when: stageLabel || WHEN[when] || "", urgent: when === "now", site: siteLoc || "", msg: val(f, '[name="message"]'),
+      email: val(f, '[name="email"]'), service: val(f, '[name="service"]'), branch: branch, st: STATE[branch] || (branch === "Somewhere else" ? "" : pageState()),
+      when: stageLabel || WHEN[when] || "", urgent: when === "now", site: siteLoc || "", link: val(f, '[name="tender_link"]'), msg: val(f, '[name="message"]'),
       agree: !!(f.querySelector('[name="agree"]') || {}).checked, news: !!(f.querySelector('[name="news"]') || {}).checked });
     var msg = byId("formMsg"), stamp = new Date(r.at).toLocaleString("en-AU", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
     var consent = f.querySelector('[name="agree"]')

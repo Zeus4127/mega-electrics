@@ -204,8 +204,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
 .dock{padding-bottom:calc(5px + var(--sab))!important;padding-left:max(4px,var(--sal));padding-right:max(4px,var(--sar))}
 @media(max-width:899px){#side{padding-top:calc(14px + var(--sat));padding-bottom:var(--sab)}}
 @media(max-width:700px){.top{padding-left:max(12px,var(--sal));padding-right:max(12px,var(--sar))}}
-</style></head><body>
-<div class="demo">Design preview of the Mega staff back end. Every company, person, number and dollar amount here is made up. Nothing is saved or sent. <a href="index.html#contact">Try the guided quote &amp; RFQ form</a> or <a href="start.html">go back to the tour</a>.</div>
+</style><link rel="stylesheet" href="ops-inbox.css?v=72"></head><body>
+<div class="demo">Design preview of the Mega staff back end. Every company, person, number and dollar amount here is made up. Nothing is sent. <a href="index.html#contact">Try the guided quote &amp; RFQ form</a> or <a href="start.html">go back to the tour</a>.</div>
 <div class="app">
 <aside id="side" aria-label="Sections"><div class="brand"><img src="brand/logo-mark.png" alt=""><div>ELECTRICS<small>Operations console</small></div></div><nav id="nav"></nav>
 <div class="legend"><p><i class="b"></i>Built and tested, ready to switch on</p><p><i></i>Design preview, built after sign-off</p></div></aside>
@@ -222,6 +222,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
 <main id="view"></main></div></div>
 <nav class="dock" id="dock" aria-label="Main screens"></nav>
 <div class="gate" id="gate"></div><div class="scrim" id="scrim"></div><section class="drawer" id="drawer" aria-label="Details"></section><div class="guide" id="guide" role="region" aria-label="Walk-through"></div>
+<script src="ops-inbox.js?v=72"></script>
 <script>
 (function () {
   var $ = function (s) { return document.querySelector(s); }, now = Date.now(), DAY = 864e5, HR = 36e5;
@@ -277,39 +278,35 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
     { id: 13, n: "Pipe plant line 2 expansion", c: "Steelflow Pipe Works", s: "pip", st: "QLD", v: 3.4e6, pr: 30, g: 0, due: 48, o: "Business development" },
     { id: 14, n: "Council depot solar and EV charging", c: "Northgate Council", s: "cou", st: "QLD", v: 0.7e6, pr: 55, g: 2, due: 14, o: "Estimating QLD" }
   ];
+  /* lane: fault, tender, shutdown, workshop or general. r: hours to first reply. done: pre-start checks already ticked. */
   var ENQ = [
-    { id: 1, ref: "ME-24181", name: "Priya Natarajan", c: "Riverside Tunnel Alliance", email: "priya@riverside-tunnel.example.com", ph: "07 5550 5156", kind: "Quote", st: "QLD", status: "New", must: 1, h: 0.4, s: "tun",
+    { ref: "ME-24181", name: "Priya Natarajan", c: "Riverside Tunnel Alliance", email: "priya@riverside-tunnel.example.com", ph: "07 5550 5156", kind: "Quote", lane: "tender", st: "QLD", status: "New", must: 1, h: 0.4, s: "tun", site: "TBM launch site, Portal 2",
       msg: "We need temporary 22 kV supply and a 1.5 MVA kiosk for the TBM launch site from March. Can you price supply, install and 12 months of maintenance?",
       ai: "Temporary 22 kV supply and 1.5 MVA kiosk for a tunnel boring machine launch site from March, with 12 months of maintenance. Existing Tier 1 client.", urg: "Today" },
-    { id: 2, ref: "ME-24180", name: "Tom Becker", c: "Becker Cold Stores", email: "tom@beckercold.example.com", ph: "07 5550 5157", kind: "Fault", st: "QLD", status: "Assigned", must: 0, urgent: 1, h: 1.2, s: "fac", who: "QLD on-call",
+    { ref: "ME-24180", name: "Tom Becker", c: "Becker Cold Stores", email: "tom@beckercold.example.com", ph: "07 5550 5157", kind: "Fault", lane: "fault", st: "QLD", status: "Mobilised", r: 0.2, done: 3, must: 0, urgent: 1, h: 1.2, s: "fac", site: "Yatala, QLD",
       msg: "Main switchboard tripping every hour, freezer room temperatures rising. Need someone today.", ai: "Repeated main switchboard trips at a cold store. Stock at risk.", urg: "Now" },
-    { id: 3, ref: "ME-24179", name: "Hannah Lowe", c: "Western Logistics Park", email: "hannah@wlp.example.com", ph: "07 5550 5158", kind: "Quote", st: "NSW", status: "Quoted", h: 26, s: "fac", who: "Estimating NSW",
+    { ref: "ME-24182", name: "Dean Farrugia", c: "Ironbark Quarries", email: "dean@ironbark.example.com", ph: "02 5550 5204", kind: "Fault", lane: "fault", st: "NSW", status: "New", urgent: 1, h: 0.3, s: "qua", site: "Marulan, NSW",
+      msg: "Earth fault on the crusher feeder. Protection has tripped twice and we have isolated the line. Production is stopped.", ai: "Crusher feeder earth fault at a quarry, line isolated, production stopped.", urg: "Now" },
+    { ref: "ME-24179", name: "Hannah Lowe", c: "Western Logistics Park", email: "hannah@wlp.example.com", ph: "02 5550 5158", kind: "Quote", lane: "tender", st: "NSW", status: "Estimating", out: "Quoted", r: 6, done: 2, h: 26, s: "fac",
       msg: "Quote for LV reticulation and lighting to three new warehouse pads, roughly 18,000 m2 in total." },
-    { id: 4, ref: "ME-24178", name: "Marco Ricci", c: "", email: "marco.ricci@example.com", ph: "07 5550 5159", kind: "General", st: "VIC", status: "New", h: 30, s: "fac", msg: "Do you install EV chargers for a small business car park (6 bays)?" },
-    { id: 5, ref: "ME-24177", name: "Sarah Okafor", c: "Harbourside Port Services", email: "sarah@harbourside.example.com", ph: "07 5550 5110", kind: "Quote", st: "QLD", status: "Won", must: 1, h: 72, s: "hv", who: "QLD project manager",
+    { ref: "ME-24173", name: "Alicia Moreno", c: "Harbour Line Rail Alliance", email: "alicia@harbourline.example.com", ph: "02 5550 5231", kind: "Quote", lane: "workshop", st: "NSW", status: "Estimating", r: 3, done: 5, must: 1, h: 50, s: "rail", site: "Stabling yard, Stage 2",
+      msg: "Two LV distribution boards for the stabling yard. Single-line diagram and board schedule attached to the tender portal.", ai: "Two LV distribution boards for a rail stabling yard. Drawings supplied.", urg: "This week" },
+    { ref: "ME-24172", name: "Ravi Menon", c: "Eastfield Private Hospital", email: "ravi@eastfield.example.com", ph: "03 5550 5118", kind: "Quote", lane: "shutdown", st: "VIC", status: "New", must: 1, h: 5.5, s: "hos", site: "Fairfield, VIC",
+      msg: "Night shutdown for the essential services board changeover. Theatres stay on generator. Window is 10 pm to 5 am, dates to be agreed.", ai: "Night shutdown to change over a hospital essential services board. Fixed seven-hour window.", urg: "Today" },
+    { ref: "ME-24171", name: "Joel Petersen", c: "Meridian Food Works", email: "joel@meridianfood.example.com", ph: "03 5550 5172", kind: "Quote", lane: "workshop", st: "VIC", status: "Mobilised", out: "Won", r: 4, done: 5, h: 120, s: "fac", site: "Production line 4",
+      msg: "Replacement motor control centre for production line 4, workshop built and inspected before delivery." },
+    { ref: "ME-24170", name: "Kim Tran", c: "Bayside Utilities", email: "kim@bayside.example.com", ph: "03 5550 5190", kind: "Quote", lane: "tender", st: "VIC", status: "Estimating", r: 9, done: 1, h: 44, s: "sew",
+      msg: "Five-year electrical maintenance for 14 sewer pump stations. Schedule of rates wanted by the end of the month." },
+    { ref: "ME-24178", name: "Marco Ricci", c: "", email: "marco.ricci@example.com", ph: "03 5550 5159", kind: "General", lane: "general", st: "VIC", status: "New", h: 30, s: "fac", msg: "Do you install EV chargers for a small business car park (6 bays)?" },
+    { ref: "ME-24177", name: "Sarah Okafor", c: "Harbourside Port Services", email: "sarah@harbourside.example.com", ph: "07 5550 5110", kind: "Quote", lane: "shutdown", st: "QLD", status: "Mobilised", out: "Won", r: 2, done: 4, must: 1, h: 72, s: "hv", site: "Ship-to-shore cranes 1 and 2",
       msg: "Crane drive upgrade on two ship-to-shore cranes during the April shutdown." },
-    { id: 6, ref: "ME-24176", name: "Liam Chen", c: "", email: "liam.chen@example.com", ph: "07 5550 5313", kind: "Careers", st: "NSW", status: "Closed", h: 96, s: "hv", msg: "Third-year apprentice looking to move into HV work. CV attached." },
-    { id: 7, ref: "ME-24175", name: "Grace Tan", c: "Northgate Council", email: "grace.tan@northgate.example.com", ph: "07 5550 5737", kind: "Quote", st: "QLD", status: "New", h: 3, s: "cou",
+    { ref: "ME-24176", name: "Liam Chen", c: "", email: "liam.chen@example.com", ph: "02 5550 5313", kind: "Careers", lane: "general", st: "NSW", status: "Closed", r: 20, h: 96, s: "hv", msg: "Third-year apprentice looking to move into HV work. CV attached." },
+    { ref: "ME-24175", name: "Grace Tan", c: "Northgate Council", email: "grace.tan@northgate.example.com", ph: "07 5550 5737", kind: "Quote", lane: "tender", st: "QLD", status: "New", h: 3, s: "cou",
       msg: "Sports field lighting, four fields, 200 lux. Budget pricing wanted for next year's capital plan.", ai: "Sports field lighting for four fields. Budget price only, not urgent.", urg: "This week" },
-    { id: 8, ref: "ME-24174", name: "SEO Expert", c: "", email: "rank1@example.com", ph: "", kind: "General", st: "", status: "Held as spam", h: 5, s: "fac", msg: "We can get your website to page 1 of Google guaranteed!!! Reply for prices." }
+    { ref: "ME-24174", name: "SEO Expert", c: "", email: "rank1@example.com", ph: "", kind: "General", lane: "general", st: "", status: "Held as spam", h: 5, s: "fac", msg: "We can get your website to page 1 of Google guaranteed!!! Reply for prices." }
   ];
-  /* enquiry-loop: this device's own website form requests, newest first (see enquiry-loop.js) */
   SEC.web = "From the website";
-  var MINE = 0, PAGE = { "index.html": "home page", "qld.html": "Queensland page", "nsw.html": "New South Wales page", "vic.html": "Victoria page" };
-  (function () {
-    var mine = []; try { mine = JSON.parse(localStorage.getItem("mega_enq") || "[]"); } catch (e) {}
-    if (!Array.isArray(mine)) mine = [];
-    mine.slice(0, 20).reverse().forEach(function (r) {
-      if (!r || !r.ref) return;
-      var bits = [r.topic, r.service, r.branch && ("nearest branch " + r.branch), r.when, r.site && ("site: " + r.site)].filter(Boolean).join(" · ");
-      ENQ.unshift({ ref: r.ref, name: r.name || "No name given", c: r.company || "", email: r.email || "No email given", ph: r.phone || "",
-        kind: (r.kind || "Request") + " (your test)", st: r.st || "", status: "New", urgent: r.urgent ? 1 : 0, s: "web",
-        h: Math.max(0, (Date.now() - (r.at || Date.now())) / 3600000),
-        msg: "Sent from the website on this device (" + (PAGE[r.page] || "home page") + ", by " + (r.via || "email") + "). " + (bits ? bits + ". " : "") + (r.msg || "") });
-      MINE++;
-    });
-    ENQ.forEach(function (e, i) { e.id = i + 1; });
-  })();
+  var OPS;                                    /* the Action Inbox, see ops-inbox.js */
   var PEOPLE = [
     { n: "A. Rahimi", r: "Project manager", st: "QLD", at: "J-2611", hrs: 46, t: [["HV switching", 210], ["First aid and LVR", 44]] },
     { n: "B. Tanaka", r: "HV cable jointer", st: "QLD", at: "J-2572", hrs: 52, t: [["HV cable jointer (33 kV)", 380], ["Confined space", 12], ["Working at heights", 160]] },
@@ -385,7 +382,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
   var OPTS = [["Email delivery (Amazon SES Sydney, Postmark or Resend)", 1], ["Staff sign-in with Microsoft 365", 1], ["Teams alerts for urgent and Tier 1 enquiries", 1], ["AI summary and draft reply", 1], ["Text messages to the 24/7 on-call", 0], ["Send won jobs to the job system", 0]];
   var WEB = [["Home page views", 412], ["Queensland page views", 188], ["New South Wales page views", 97], ["Quote form opened", 64], ["Call button tapped", 41], ["Capability statement views", 33], ["Victoria page views", 29], ["App downloads", 12]];
 
-  var S = { view: "dash", region: "all", q: "", enq: null, enqF: "Open", sec: "all", set: "routes", theme: "light", role: "admin" };
+  var S = { view: "dash", region: "all", q: "", sec: "all", set: "routes", theme: "light", role: "admin" };
   var ROLES = { admin: ["Administrator", "Sees and changes everything, including who has access."], manager: ["Branch manager", "Runs jobs, people, safety and tenders. Cannot change access."],
     estimator: ["Estimator", "Enquiries, tenders, clients and company documents."], supervisor: ["Site supervisor", "Jobs, crews, breakdowns, permits and safety. No money or tenders."],
     safety: ["Safety advisor", "Safety, permits, tickets and plant."], accounts: ["Accounts", "Clients, job values and reports only."], viewer: ["View only", "Dashboard, jobs and the crew schedule. Cannot change anything."] };
@@ -397,9 +394,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
   function inR(st) { return S.region === "all" || st === S.region; }
   function job(id) { return JOBS.filter(function (j) { return j.id === id; })[0]; }
   function jobs() { return JOBS.filter(function (j) { return inR(j.st) && (S.sec === "all" || j.s === S.sec); }); }
-  function openEnq() { return ENQ.filter(function (e) { return (e.status === "New" || e.status === "Assigned") && inR(e.st || S.region); }); }
+  function openEnq() { return ENQ.filter(function (e) { return OPS.isOpen(e) && inR(e.st || S.region); }); }
   function toast(t) { var el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("show"); }, 2200); }
-  function logIt(t) { LOG.unshift([0, "Demo manager", t]); }
+  function logIt(t, who) { LOG.unshift([0, who || "Demo manager", t]); }
+  /* One spreadsheet cell. Text that a spreadsheet would run as a formula gets a leading quote mark (OWASP CSV injection). */
+  function csvCell(v) { var t = String(v == null ? "" : v); if (/^[\s\u0000-\u001F\uFEFF]*[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]/.test(t) || /^[\t\r\n]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; }
 
   function barsH(rows, fmt, wide) {
     rows = rows.filter(function (r) { return r[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; });
@@ -475,38 +474,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
       '<div class="card">' + ch(jobs().length + " jobs", money(sum(jobs(), function (j) { return j.v; })) + " contract value") +
       '<div class="chips pick" id="secs" style="margin-bottom:16px">' + bt("sec:all", "All sectors", S.sec === "all" ? "on" : "") + Object.keys(SEC).filter(function (s) { return used[s]; }).map(function (s) { return bt("sec:" + s, SEC[s], S.sec === s ? "on" : ""); }).join("") + "</div>" + jobTable(jobs()) + '<p class="note">Tap a job for milestones, crew, permits, variations and documents.</p></div>';
   };
-  V.enq = function () {
-    var F = ["Open", "Must look at", "Quoted", "Won", "Closed", "Held as spam", "All"], rows = ENQ.filter(function (e) {
-      var f = S.enqF; return (e.st ? inR(e.st) : true) && (f === "All" ? e.status !== "Held as spam" : f === "Open" ? e.status === "New" || e.status === "Assigned" : f === "Must look at" ? e.must && (e.status === "New" || e.status === "Assigned") : e.status === f); });
-    if (S.enq == null && rows[0] && matchMedia("(min-width:900px)").matches) S.enq = rows[0].id;   /* on a laptop the first enquiry is already open beside the list */
-    var e = ENQ.filter(function (x) { return x.id === S.enq; })[0], det = "";
-    var oe = openEnq(), spamCount = ENQ.filter(function (x) { return x.status === "Held as spam"; }).length;
-    var kstrip = ks([
-      ["Open in inbox", oe.length, "ready for action"],
-      ["Must look at", oe.filter(function (x) { return x.must; }).length, "Tier 1 priority", "", oe.some(function (x) { return x.must; }) ? "bad" : ""],
-      ["Urgent faults", oe.filter(function (x) { return x.urgent; }).length, "24/7 dispatch watch"],
-      ["Held as spam", spamCount, "Tier 1 never blocked"]
-    ]);
-    if (e) {
-      var notesHtml = (e.notes && e.notes.length)
-        ? '<h3>Team notes (' + e.notes.length + ')</h3><div class="notes-list">' + e.notes.map(function (n) { return '<div class="note-item"><small>' + esc(n.who) + " · " + esc(n.at) + "</small>" + esc(n.text) + "</div>"; }).join("") + "</div>"
-        : "";
-      var draftHtml = e.draftOpen
-        ? '<div class="draft-box"><b>Draft reply (preview only — nothing is sent)</b><textarea id="enqDraft" aria-label="Draft reply">' + esc(e.draftText || ("Hi " + e.name + ",\n\nThanks for contacting Mega Electrics regarding " + e.ref + ". Our " + (e.st || "operations") + " team has received your enquiry and will follow up shortly.\n\nFor urgent 24/7 electrical breakdowns, please call 1300 090 797 immediately.\n\nRegards,\nMega Electrics")) + '</textarea><div class="chips">' + bt("ecopy:x", "Copy draft", "pr") + bt("edraft:close", "Hide draft") + "</div></div>"
-        : "";
-      det = '<div class="card det"><div><span class="sm">' + esc(e.ref) + " · " + ago(e.h) + " · " + esc(e.kind) + " · " + esc(e.st || "No state") + '</span><div class="ch" style="margin:4px 0 2px"><h2>' + esc(e.name) + "</h2>" + (e.must ? pill("Tier 1 client", "or") : "") + "</div><p>" + esc(e.c || "Private enquiry") + '</p><p class="sm">' + esc(e.ph || "No phone") + " · " + esc(e.email) + '</p></div><p class="q">' + esc(e.msg) + "</p>" +
-        (e.ai ? '<div class="ai"><b>AI summary</b> (check before acting): ' + esc(e.ai) + "<br><b>Suggested urgency:</b> " + esc(e.urg) + "</div>" : "") +
-        '<div class="chips">' + bt("eas:me", "Assign to me", "pr") + bt("etn:x", "Turn into a tender") + bt("edraft:open", e.draftOpen ? "Draft open" : "Draft reply") + (e.status === "Held as spam" ? bt("est:New", "Not spam") : "") + "</div>" +
-        draftHtml +
-        '<h3>Status</h3><div class="chips pick">' + ["New", "Assigned", "Quoted", "Won", "Lost", "Closed"].map(function (s) { return bt("est:" + s, s, e.status === s ? "on" : ""); }).join("") + "</div>" +
-        '<p class="sm">Assigned to: <b>' + esc(e.who || "Nobody yet") + "</b></p>" + notesHtml +
-        '<textarea id="enqNoteInput" aria-label="Note" placeholder="Add a note for the team (preview only)"></textarea><div>' + bt("enote:save", "Save note") + "</div></div>";
-    }
-    var wide = matchMedia("(min-width:900px)").matches;
-    return kstrip + '<div class="card tabbar"><div class="tabs">' + F.map(function (f) { return bt("ef:" + f, f, S.enqF === f ? "on" : ""); }).join("") + '</div></div><div class="split"><div class="stk"><div class="card"><div class="ats nohd">' +
-      (rows.map(function (r) { return '<button class="at' + (S.enq === r.id ? " on" : "") + '" data-act="eo:' + r.id + '"><span class="ic ' + (r.must ? "bad" : r.urgent ? "warn" : "") + '">' + ico(r.kind.indexOf("Fault") ? "enq" : "faults") + "</span><div><b>" + esc(r.c || r.name) + (r.must ? " " + pill("Must look at", "bad") : r.urgent ? " " + pill("Urgent", "warn") : "") + '</b><span class="sm">' + esc(r.ref) + " · " + esc(r.kind) + " · " + esc(r.st || "-") + " · " + ago(r.h) + " · " + esc(r.who || "Not assigned") + "</span></div>" + pill(r.status, r.status === "Won" ? "ok" : r.status === "New" ? "info" : "") + "</button>"; }).join("") || '<div class="empty"><span class="ic">' + ico("enq") + "</span><p>Nothing here.</p></div>") +
-      '</div><p class="note">Action Inbox preview: pick an enquiry to triage, assign, add notes, draft a reply, or convert to a tender. Tier 1 clients are flagged automatically and never held as spam.</p></div>' + (wide ? '<div class="card fx">' + ch("Enquiries per week", "last 8 weeks") + perWeek() + "</div>" : "") + "</div>" + (det || (wide ? '<div class="card empty"><span class="ic">' + ico("enq") + "</span><p>Pick an item from the Action Inbox to view details.</p></div>" : "")) + "</div>";
-  };
+  V.enq = function () { return OPS.view(); };
   V.pipe = function () {
     var pp = PIPE.filter(function (p) { return inR(p.st); });
     return ks([["Open tenders", pp.filter(function (p) { return p.g < 4; }).length, money(sum(pp.filter(function (p) { return p.g < 4; }), function (p) { return p.v; })) + " total"], ["Due in 14 days", pp.filter(function (p) { return p.g < 3 && p.due <= 14; }).length, "still being priced"], ["Won this quarter", money(sum(pp.filter(function (p) { return p.g === 4; }), function (p) { return p.v; })), "win rate 38% (sample)"]]) +
@@ -749,7 +717,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
       '<p class="note">Every name and number on these screens is made up, to show how each one would work.</p></div></div>';
   };
   var GUIDE = [["enq", "An enquiry arrives", "A quote request from the website or app lands here. Enquiries from important clients are sorted to the top."],
-    ["enq", "Open it and give it an owner", "Open an enquiry to see the details, assign it and set its status. Try the buttons: nothing is saved in this preview."],
+    ["enq", "Open it and give it an owner", "Open an enquiry to see the details, assign it and set its status. Try the buttons: changes stay in this browser only."],
     ["pipe", "It becomes a tender", "One button turns an enquiry into a tender. Move the card along as it is priced, submitted and won."],
     ["jobs", "A won tender becomes a job", "Each job shows progress against budget, milestones, people and permits. Tap a job to open it."],
     ["sched", "Crews are put on it", "Which crew is on which job, day and night, in every state."],
@@ -759,12 +727,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
     ["built", "What is ready today", "Eight parts are built and tested. The other screens are designs: Mega chooses which ones get built."]];
   function guide(i) {
     i = Math.max(0, Math.min(GUIDE.length - 1, i)); var st = GUIDE[i]; S.guide = i; S.role = "admin"; $("#role").value = "admin"; marks(); $("#gate").classList.add("hide");
-    S.view = st[0]; S.enq = null; if (i === 1) { var o = openEnq()[0]; if (o) { S.enq = o.id; S.enqF = "All"; } }
-    closeAll(); show(); window.scrollTo(0, 0); document.body.classList.add("guiding");
+    S.view = st[0]; closeAll(); if (st[0] === "enq") OPS.setDesk("director");
+    show(); window.scrollTo(0, 0); document.body.classList.add("guiding");
     var b = built(st[0]), g = $("#guide");
     g.innerHTML = '<div class="gp"><i style="width:' + Math.round(100 * (i + 1) / GUIDE.length) + '%"></i></div><small>Step ' + (i + 1) + " of " + GUIDE.length + " · " + (b === 1 ? "built and tested" : b === 0 ? "design preview" : "for this preview") + "</small><b>" + st[1] + "</b><p>" + st[2] + '</p><div class="gr">' +
       (i > 0 ? '<button class="bt" data-act="guide:' + (i - 1) + '">Back</button>' : "") + (i < GUIDE.length - 1 ? '<button class="bt pr" data-act="guide:' + (i + 1) + '">Next</button>' : "") + '<button class="bt' + (i < GUIDE.length - 1 ? "" : " pr") + '" data-act="gend:x">End walk-through</button></div>';
-    g.classList.add("on"); if (i === 1) toDetails();
+    g.classList.add("on"); if (i === 1) { var o = openEnq()[0]; if (o) OPS.open(o.id); }
   }
   function endGuide(to) { $("#guide").classList.remove("on"); document.body.classList.remove("guiding"); S.guide = null; if (to && to !== "x") { S.view = to; show(); window.scrollTo(0, 0); } }
   var CHECKS = [["Website pages and links", "ok", "8 pages and 206 files loaded"], ["Quote and fault forms", "ok", "Test message delivered"], ["Email delivery", "fix", "1 stuck email found and sent again"],
@@ -809,6 +777,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
     built: "What is ready to switch on today, and what gets built once Mega chooses it.", health: "One button that checks the whole system and fixes what it can." };
   function title(v) { var t = "Search"; NAV.forEach(function (g) { g[1].forEach(function (n) { if (n[0] === v) t = n[1]; }); }); return t; }
   function built(v) { var b = 0; NAV.forEach(function (g) { g[1].forEach(function (n) { if (n[0] === v) b = n[2]; }); }); return b; }
+  function stageTag(v) { return v === "enq" ? ["Working preview, saved in this browser", 1] : built(v) ? ["Built and tested", 1] : ["Design preview", 0]; }
   function nav() {
     var counts = { enq: openEnq().length, faults: FAULTS.filter(function (f) { return f.step < 4; }).length, permits: PERMITS.filter(function (p) { return p.s === "Awaiting sign-off"; }).length }, box = $("#nav"), y = box.scrollTop;
     box.innerHTML = NAV.map(function (g) { var items = g[1].filter(function (n) { return can(n[0]); }); if (!items.length) return ""; return '<div class="grp">' + g[0] + "</div>" + items.map(function (n) { return '<button class="nv' + (S.view === n[0] ? " on" : "") + '" data-act="go:' + n[0] + '"' + (S.view === n[0] ? ' aria-current="page"' : "") + ">" + ico(n[0]) + n[1] + (counts[n[0]] ? '<span class="ct">' + counts[n[0]] + "</span>" : "") + (n[2] === 2 ? "" : '<i class="' + (n[2] ? "b" : "") + '" title="' + (n[2] ? "Built and tested" : "Design preview") + '"></i>') + "</button>"; }).join(""); }).join("");
@@ -817,12 +786,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
     $("#dock").innerHTML = [["dash", "Dashboard"], ["enq", "Action Inbox"], ["jobs", "Jobs"], ["safety", "Safety"], ["permits", "Permits"]].filter(function (d) { return can(d[0]); }).slice(0, 4).map(function (d) { return '<button data-act="go:' + d[0] + '"' + (S.view === d[0] ? ' class="on" aria-current="page"' : "") + ">" + ico(d[0]) + d[1] + (counts[d[0]] ? "<b>" + counts[d[0]] + "</b>" : "") + "</button>"; }).join("") + '<button data-act="menu:x">' + ico("M4 7h16M4 12h16M4 17h16") + "Menu</button>";
   }
   /* buttons that belong to the whole page sit in its photo strip */
-  var STRIP = { reports: bt("exp:board", "Export board report", "pr") + bt("exp:csv", "Export CSV") };
+  var STRIP = { reports: bt("exp:board", "Export board report", "pr") + bt("exp:csv", "Export CSV"), enq: bt("ocsv:x", "Export this queue (CSV)") };
   function show() {
     nav();
     var m = $("#view"), g = 0; NAV.forEach(function (x, i) { x[1].forEach(function (n) { if (n[0] === S.view) g = i; }); });
     m.dataset.g = Math.min(g, 5); m.className = S.view === "dash" ? "dash" : "";
-    m.innerHTML = '<div class="ph"><div><div class="ph-t"><h1>' + title(S.view) + "</h1>" + (S.view === "search" || built(S.view) === 2 ? "" : '<span class="stage' + (built(S.view) ? " b" : "") + '">' + (built(S.view) ? "Built and tested" : "Design preview") + "</span>") + "</div><p>" + INFO[S.view] + "</p></div>" + (STRIP[S.view] ? '<div class="gr">' + STRIP[S.view] + "</div>" : "") + "</div>" + V[S.view]();
+    m.innerHTML = '<div class="ph"><div><div class="ph-t"><h1>' + title(S.view) + "</h1>" + (S.view === "search" || built(S.view) === 2 ? "" : '<span class="stage' + (stageTag(S.view)[1] ? " b" : "") + '">' + stageTag(S.view)[0] + "</span>") + "</div><p>" + INFO[S.view] + "</p></div>" + (STRIP[S.view] ? '<div class="gr">' + STRIP[S.view] + "</div>" : "") + "</div>" + V[S.view]();
     var sw = m.querySelector(".sw"), now = sw && sw.querySelector(".hd.now"); if (now && sw.scrollWidth > sw.clientWidth + 8) sw.scrollLeft = now.offsetLeft - sw.offsetLeft - 130;
     var sc = m.querySelector("#secs"), on = sc && sc.querySelector(".on"); if (on && sc.scrollWidth > sc.clientWidth + 8) sc.scrollLeft = on.offsetLeft - sc.offsetLeft - 60;
     var tb = m.querySelector(".tabs"); on = tb && tb.querySelector(".on"); if (on && tb.scrollWidth > tb.clientWidth + 8) tb.scrollLeft = on.offsetLeft - tb.offsetLeft - 60;
@@ -851,44 +820,42 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
     d.classList.add("open"); $("#scrim").classList.add("open"); d.scrollTop = 0; d.querySelector(".bt").focus({ preventScroll: true });
   }
   function exportReportCsv(kind) {
-    var q = function (s) { var t = String(s == null ? "" : s); if (/^[=+\-@\t\r\n]/.test(t) || /^[\s\u0000-\u001F]+[=+\-@]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
     var rows = [["Job ID", "Project", "Client", "State", "Voltage", "Value AUD", "Progress %", "Budget %", "Status"]]
       .concat(JOBS.map(function (j) { return [j.id, j.n, j.c, REG(j.st), j.kv, j.v, j.p, j.b, HEALTH[j.h][0]]; }));
-    var csv = rows.map(function (r) { return r.map(q).join(","); }).join("\r\n");
+    var csv = rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
     var u = document.createElement("a"); u.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); u.download = kind === "board" ? "mega-board-summary-sample.csv" : "mega-jobs-sample.csv"; document.body.appendChild(u); u.click(); setTimeout(function () { URL.revokeObjectURL(u.href); u.remove(); }, 800);
     logIt("Exported sample " + (kind === "board" ? "board report" : "spreadsheet") + " CSV");
     toast("Sample CSV downloaded (preview data)");
   }
+  function openDrawer(html, fresh) {
+    var d = $("#drawer"); d.innerHTML = html; if (!fresh) return;
+    if (!d.classList.contains("open")) drawer.from = document.activeElement;
+    d.classList.add("open"); $("#scrim").classList.add("open"); d.scrollTop = 0; d.querySelector(".bt").focus({ preventScroll: true });
+  }
+  function setRegion(r) { S.region = r; $("#region").value = r; marks(); }
+  function arrived() { var t = document.querySelector(".demo").firstChild, w = "Requests you send from this website on this device show in the Action Inbox. "; if (t.textContent.indexOf(w) < 0) t.textContent += w; }
+  function toTender(e, who) { PIPE.push({ id: PIPE.length + 1, n: "From enquiry " + e.ref, c: e.c || e.name, s: e.s, st: e.st || "QLD", v: 5e5, pr: 30, g: 0, due: 30, o: who }); }
   function closeAll() { var d = $("#drawer"), was = d.classList.contains("open"); d.classList.remove("open"); $("#scrim").classList.remove("open"); $("#side").classList.remove("open"); if (was && drawer.from && drawer.from.isConnected) drawer.from.focus({ preventScroll: true }); }
 
-  /* on a phone the details sit under the list, so bring them to the top of the screen */
-  function toDetails() { var c = $("#view .split > .det"); if (c && matchMedia("(max-width:700px)").matches) window.scrollTo(0, c.getBoundingClientRect().top + window.scrollY - document.querySelector("header.top").offsetHeight - 10); }
   document.addEventListener("click", function (ev) {
     var el = ev.target.closest("[data-act]"); if (!el) return;
-    var a = el.dataset.act.split(":"), k = a[0], x = a[1], e = ENQ.filter(function (q) { return q.id === S.enq; })[0];
+    var a = el.dataset.act.split(":"), k = a[0], x = a[1];
+    if (OPS.act(k, x, a)) return;
     if (k === "go") { if (!can(x)) { toast(ROLES[S.role][0] + " cannot open that screen"); return; } S.view = x; closeAll(); show(); window.scrollTo(0, 0); }
     else if (k === "gate") gate(Number(x));
     else if (k === "guide") guide(Number(x));
     else if (k === "gend") endGuide(x);
-    else if (k === "role") { S.role = x; $("#role").value = x; marks(); $("#gate").classList.add("hide"); if (!can(S.view)) S.view = "dash"; show(); toast("Viewing as " + ROLES[x][0]); }
+    else if (k === "role") { S.role = x; $("#role").value = x; marks(); $("#gate").classList.add("hide"); if (!can(S.view)) S.view = "dash"; OPS.forRole(x); show(); toast("Viewing as " + ROLES[x][0]); }
     else if (k === "hc") { if (!HC.running) hcRun(); }
     else if (k === "hccopy") copyText(hcReport());
-    else if (k === "reset") location.reload();
+    else if (k === "reset") { OPS.reset(); location.reload(); }
     else if (k === "job") drawer(x);
     else if (k === "close") closeAll();
     else if (k === "sec") { S.sec = x; show(); }
-    else if (k === "ef") { S.enqF = a.slice(1).join(":"); S.enq = null; show(); }
-    else if (k === "eo") { var eq = ENQ.filter(function (q) { return q.id === Number(x); })[0]; if (!eq) return; S.enq = eq.id; S.view = "enq"; if (S.enqF !== "All" && S.enqF !== "Held as spam") S.enqF = "All"; if (eq.status === "Held as spam") S.enqF = "Held as spam"; closeAll(); show(); toDetails(); }
-    else if (k === "enote" && e) { var ni = $("#enqNoteInput"), txt = ni ? ni.value.trim() : ""; if (!txt) { toast("Type a note first"); if (ni) ni.focus(); return; } e.notes = e.notes || []; e.notes.unshift({ who: "Demo manager", at: "Just now", text: txt }); logIt("Note added to " + e.ref); show(); toast("Note added (preview only)"); }
-    else if (k === "edraft" && e) { e.draftOpen = x === "open"; show(); }
-    else if (k === "ecopy" && e) { var dt = $("#enqDraft"); if (dt) { e.draftText = dt.value; copyText(dt.value); } }
     else if (k === "cli") { clientDrawer(decodeURIComponent(a.slice(1).join(":"))); }
     else if (k === "ab") { var as = ASSETS[Number(x)]; if (as) { as[6] = 1; logIt("Test booked (preview): " + as[0] + " — " + as[2]); show(); toast("Test booked (preview only)"); } }
     else if (k === "doc") { var dn = decodeURIComponent(a.slice(1).join(":")); logIt("Prepared certificate preview: " + dn); toast("Certificate pack preview prepared (nothing sent)"); }
     else if (k === "exp") { exportReportCsv(x); }
-    else if (k === "est" && e) { logIt(e.ref + " status changed to " + x); e.status = x; show(); toast("Status changed (not saved)"); }
-    else if (k === "eas" && e) { e.who = "Demo manager"; if (e.status === "New") e.status = "Assigned"; logIt(e.ref + " assigned to Demo manager"); show(); toast("Assigned to you"); }
-    else if (k === "etn" && e) { PIPE.push({ id: PIPE.length + 1, n: "From enquiry " + e.ref, c: e.c || e.name, s: e.s, st: e.st || "QLD", v: 5e5, pr: 30, g: 0, due: 30, o: "Demo manager" }); logIt(e.ref + " turned into a tender"); S.view = "pipe"; show(); toast("Added to the pipeline as a lead"); }
     else if (k === "pm") { var p = PIPE.filter(function (t) { return t.id === Number(x); })[0]; p.g += Number(a[2]); logIt("Tender moved to " + STAGES[p.g] + ": " + p.n); show(); if (p.g === 4) toast("Won. A job would now be created"); }
     else if (k === "fs") { var f = FAULTS[Number(x)]; f.step++; if (f.resp == null) f.resp = Math.round(f.h * 60); logIt(f.ref + " marked " + FSTEP[f.step - 1]); show(); toast(FSTEP[f.step - 1] + ""); }
     else if (k === "ps") { PERMITS[Number(x)].s = "Issued"; logIt(PERMITS[Number(x)].id + " signed off"); show(); toast("Permit signed off"); }
@@ -909,18 +876,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeAll(); if ($("#guide").classList.contains("on")) endGuide("x"); } else if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("tr[data-act]")) { e.preventDefault(); e.target.click(); } });
   $("#role").innerHTML = Object.keys(ROLES).map(function (r) { return '<option value="' + r + '">' + (matchMedia("(max-width:600px)").matches ? "" : "View as: ") + ROLES[r][0] + "</option>"; }).join("");
   if (matchMedia("(max-width:1239px)").matches) $("#q").placeholder = "Search";
-  $("#role").addEventListener("change", function (e) { S.role = e.target.value; marks(); if (!can(S.view)) S.view = "dash"; show(); toast("Viewing as " + ROLES[S.role][0]); });
+  $("#role").addEventListener("change", function (e) { S.role = e.target.value; marks(); if (!can(S.view)) S.view = "dash"; OPS.forRole(S.role); show(); toast("Viewing as " + ROLES[S.role][0]); });
+  OPS = MegaOpsInbox({ ENQ: ENQ, S: S, esc: esc, pill: pill, bt: bt, ks: ks, ico: ico, inR: inR, csvCell: csvCell, toast: toast, logIt: logIt, copyText: copyText,
+    show: show, nav: nav, openDrawer: openDrawer, closeAll: closeAll, setRegion: setRegion, arrived: arrived, toTender: toTender });
+  if (S.desk === "branch") setRegion("QLD");
+  if (OPS.mine.length) arrived();
   show(); gate(1);
-  /* enquiry-loop: opened from a form receipt (?from=form): go straight to the newest request from this device */
-  if (MINE && /[?&]from=form\b/.test(location.search)) {
-    $("#gate").classList.add("hide"); S.view = "enq"; S.enqF = "All"; S.enq = 1; show();
-    var card = document.querySelector("#view .split > .det");
-    if (card && matchMedia("(max-width:700px)").matches) {
-      var bar = document.querySelector("header.top");
-      window.scrollTo(0, card.getBoundingClientRect().top + window.scrollY - (bar ? bar.offsetHeight : 0) - 10);
-    }
-    toast("Your request, as Mega's team would see it (preview)");
-  }
-  if (MINE) { var demoBar = document.querySelector(".demo"); if (demoBar) demoBar.firstChild.textContent = demoBar.firstChild.textContent.replace("Nothing is saved or sent.", "Only your own test requests from this device are kept, at the top of Enquiries."); if (/[?&]from=form\b/.test(location.search)) { toDetails(); if (document.fonts) document.fonts.ready.then(toDetails); } }
+  /* opened from a form receipt (?from=form): go straight to the newest request from this device */
+  if (OPS.mine.length && /[?&]from=form\b/.test(location.search)) { $("#gate").classList.add("hide"); OPS.open(OPS.mine[0].id); toast("Your request, as Mega's team would see it (preview)"); }
 })();
 </script><script id="pvjs">if(window.App)document.documentElement.classList.add("in-app");</script></body></html>

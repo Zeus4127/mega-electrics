@@ -85,6 +85,11 @@
     var fWhen = document.getElementById("fWhen");
     var sumText = document.getElementById("sumText");
 
+    // State pages list only their own branches. Add the rest, or choosing another state's chip leaves the branch blank in the email.
+    if (fWhere) STATES.forEach(function (s) {
+      if (![].some.call(fWhere.options, function (o) { return o.value === s.val; })) fWhere.add(new Option(s.val, s.val));
+    });
+
     // Pre-select branch on QLD/NSW/VIC pages if default
     var defBranch = pageDefaultBranch();
     if (defBranch && fWhere) fWhere.value = defBranch;
@@ -370,6 +375,7 @@
 
     // M2: Window CAPTURE-phase submit listener runs BEFORE enquiry-loop.js (document capture) and index.html (#bookForm bubble)
     // so Project site, Drawings/tender link, and exact Tender stage label appear in BOTH mailto: body AND localStorage.mega_enq!
+    var lentMsg = null;
     window.addEventListener("submit", function (ev) {
       if (ev.target !== form) return;
       var faxEl = form.querySelector('[name="fax"]');
@@ -390,14 +396,17 @@
       if (siteEl && siteEl.value.trim()) extras.push("Project site: " + siteEl.value.trim());
       if (linkEl && linkEl.value.trim()) extras.push("Drawings / tender link: " + linkEl.value.trim());
 
+      // Always add our own block, whatever the customer typed (their words may include "Tender stage:").
+      // A second submit inside the 400ms window starts again from the customer's own text, so nothing doubles up.
+      if (lentMsg && msgEl.value.indexOf(lentMsg.full) === 0) msgEl.value = lentMsg.orig;
+      if (lentMsg) clearTimeout(lentMsg.timer);
       var orig = msgEl.value;
-      var tag = "\n\n" + extras.join("\n");
-      if (orig.indexOf("Tender stage:") === -1) {
-        msgEl.value = (orig ? orig.trim() : "(No extra notes)") + tag;
-        setTimeout(function () {
-          if (msgEl.value.indexOf(tag) >= 0) msgEl.value = orig;
-        }, 400);
-      }
+      var mine = lentMsg = { orig: orig, full: (orig.trim() || "(No extra notes)") + "\n\n" + extras.join("\n") };
+      msgEl.value = mine.full;
+      mine.timer = setTimeout(function () {
+        if (msgEl.value.indexOf(mine.full) === 0) msgEl.value = orig;
+        lentMsg = null;
+      }, 400);
     }, true);
 
     // Bubble-phase submit listener: kill static-host "/" POST trap and show honest prototype preview notice
