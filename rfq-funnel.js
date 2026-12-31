@@ -416,7 +416,7 @@
       var m = document.getElementById("formMsg");
       if (m) {
         m.className = "ok";
-        m.textContent = "Job ticket prepared on this device (prototype preview — nothing sent automatically). Use Copy or Download below, or email info@megaelectrics.com.";
+        m.textContent = "Job ticket prepared on this device. Nothing has been sent (prototype preview). To send it, press send in the email that opens, or copy the ticket below and email info@megaelectrics.com.";
       }
     }, false);
 

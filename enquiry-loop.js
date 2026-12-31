@@ -52,7 +52,7 @@
   }
 
   function asText(r) {
-    var L = ["Mega Electrics: " + (r.kind === "Quote" ? "quote request" : "report"), "Reference: " + r.ref, "Sent: " + new Date(r.at).toLocaleString("en-AU"), ""];
+    var L = ["Mega Electrics: " + (r.kind === "Quote" ? "quote request" : "report"), "Reference: " + r.ref, "Prepared: " + new Date(r.at).toLocaleString("en-AU"), ""];
     if (r.topic) L.push("About: " + r.topic);
     if (r.service) L.push("Service: " + r.service);
     if (r.branch) L.push("Nearest branch: " + r.branch + (r.st ? " (" + r.st + ")" : ""));
@@ -95,7 +95,7 @@
     var hours = quote && !r.urgent ? office(r.branch) : null;
     box.innerHTML =
       '<p class="enq-top"><span>Your reference</span><b class="enq-ref"></b></p>' +
-      '<p>It is in the ' + (r.via === "text" ? "text" : "email") + ' to Mega, and a copy of your ' + thing + ' is saved on this ' + (IN_APP ? "phone" : "device") + ". Quote it if you call " + PHONE + ".</p>" +
+      '<p><b>Not sent yet.</b> This preview only prepares the ' + (r.via === "text" ? "text" : "email") + '. It goes to Mega when you press send in your own ' + (r.via === "text" ? "messages" : "email") + ' app. A copy of your ' + thing + ' is saved on this ' + (IN_APP ? "phone" : "device") + ". Quote it if you call " + PHONE + ".</p>" +
       (r.urgent ? '<p class="enq-now"><b>Power off or unsafe? Call ' + PHONE + " now.</b> The line answers 24/7.</p>" : "") +
       (hours ? '<p class="enq-hours"></p>' : "") +
       '<p class="enq-help">No ' + (r.via === "text" ? "text" : "email") + " opened? Copy the " + thing + " and paste it into an email to " + EMAIL + ".</p>" +

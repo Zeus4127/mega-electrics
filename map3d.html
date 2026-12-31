@@ -24,6 +24,7 @@
       .m3-panel li a small { display: block; font-weight: 400; color: #4a4f5c; }
       .m3-panel li a:hover { color: #c45a0c; }
       .m3-close { position: absolute; right: 8px; top: 8px; width: 40px; height: 40px; border: 0; background: none; font-size: 24px; color: #18284c; cursor: pointer; }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     </style>
     <script type="module" crossorigin src="./assets/map3d-BAK-Jlcm.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/r16-DmyM8yBu.js">
@@ -31,8 +32,9 @@
     <link rel="modulepreload" crossorigin href="./assets/three.module-BSwTHy4A.js">
     <link rel="modulepreload" crossorigin href="./assets/mapScene-DfUStWnx.js">
     <link rel="stylesheet" crossorigin href="./assets/r16-NgbEZ_HC.css">
-  <style>@media(min-width:900px){.pm-label--pin b{font-size:1.02rem}.pm-label--pin span{font-size:.9rem}.pm-label--branch{font-size:.92rem}}</style></head>
+  <style>@media(min-width:900px){.pm-label--pin b{font-size:1.02rem}.pm-label--pin span{font-size:.9rem}.pm-label--branch{font-size:.92rem}}</style><style>header a,main nav a,button{min-height:44px!important;min-width:44px}header a{display:inline-flex;align-items:center}</style></head>
   <body>
+    <h1 class="sr-only">Mega Electrics projects map</h1>
     <div id="stage" class="pm-stage"><canvas id="c"></canvas><div id="labels" class="pm-labels"></div></div>
     <div class="m3-tabs" role="group" aria-label="Choose a state">
       <button type="button" data-v="all">All</button><button type="button" data-v="QLD">QLD</button><button type="button" data-v="NSW">NSW</button><button type="button" data-v="VIC">VIC</button>

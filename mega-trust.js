@@ -60,6 +60,14 @@
     ".mc-btns button{min-height:44px;padding:0 20px;border-radius:999px;font:700 15px/1 Inter,sans-serif;cursor:pointer;border:2px solid #18284c}" +
     ".mc-yes{background:#18284c;color:#fff}.mc-no{background:#fff;color:#18284c}" +
     ".mc-btns button:focus-visible{outline:3px solid #fa842d;outline-offset:2px}" +
+    // a button is never narrower than its words: on the narrowest phones the two stack instead of being cut
+    ".mc-btns button{min-width:max-content}" +
+    // opened from the footer, the box must not pick up the footer's white links
+    ".mc-bar a{color:#18284c!important}" +
+    // dark look: a solid dark card with light words on every page, whatever the page's own dark rules say
+    "html[data-look=dark] .mc-bar{background:#14224a!important;color:#e6ebf5!important;border-color:#26365e;border-top-color:#fa842d;border-bottom-color:#fa842d}" +
+    "html[data-look=dark] .mc-bar :is(h2,b){color:#f2f5fb!important}html[data-look=dark] .mc-bar :is(p,li,label){color:#e6ebf5!important}html[data-look=dark] .mc-bar a{color:#ffb070!important}" +
+    "html[data-look=dark] .mc-btns .mc-yes{background:#f2f5fb;color:#18284c;border-color:#f2f5fb}html[data-look=dark] .mc-btns .mc-no{background:#14224a;color:#f2f5fb;border-color:#8fa6d8}" +
     ".mc-opts{margin:0 0 12px;padding:0;list-style:none}.mc-opts li{display:flex;gap:10px;align-items:flex-start;padding:6px 0}" +
     ".mc-opts input{width:20px;height:20px;margin-top:2px;accent-color:#fa842d;flex:none}" +
     "@media(max-width:600px){.mc-btns button{flex:1 1 40%;font-size:14px;padding-left:10px;padding-right:10px;white-space:nowrap}.mc-bar{font-size:14px;padding:12px 14px}.mc-bar h2{font-size:16px}.mc-bar p{margin-bottom:10px}}" +

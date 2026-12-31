@@ -9,7 +9,7 @@
 }
 html{scroll-padding-top:calc(var(--bar) + var(--sat) + 10px)}
 body{background:var(--bg)}
-section{padding-block:var(--sec);scroll-margin-top:calc(var(--bar) + var(--sat))}
+section{padding-block:var(--sec);scroll-margin-top:0}
 .head{gap:.7rem;margin-bottom:clamp(1.3rem,2.4vw,2rem)}
 .head p{margin:0;max-width:46rem}
 h2{font-size:clamp(1.9rem,3.6vw,3.05rem)}
@@ -66,6 +66,17 @@ header.top .q-s{display:none}
   .m-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .m-sheet{right:0;width:100%;border-radius:0 0 16px 16px;max-height:calc(100dvh - var(--bar) - var(--sat) - var(--sab) - 4.4rem)}
 }
+@media(max-width:380px){
+  header.top>.wrap{padding-inline:10px;gap:.38rem}
+  header.top .brand{gap:.38rem;min-width:0}
+  header.top .brand img{height:26px}
+  header.top .brand span{font-size:.86rem;letter-spacing:.04em}
+  header.top .brand small{font-size:.64rem;letter-spacing:.03em}
+  header.top .btn{padding:.6rem .78rem;font-size:.88rem;flex:none}
+  .m-btn{width:44px;height:44px;flex:none}
+  .hero .live{flex-wrap:wrap;font-size:.9rem;line-height:1.35}
+  .hero .live .st{white-space:normal}
+}
 
 /* ---------- home: film first on phones, cinematic full-bleed with targeted directional sky scrim from 768px+ ---------- */
 .hero{--film:clamp(228px,34vw,310px);position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:#fff;padding:0}
@@ -111,7 +122,13 @@ form.quick .btn{border-radius:12px}
   .hero h1{font-size:clamp(2.5rem,4.6vw,3.5rem);max-width:13.5ch}
   .hero .lede{max-width:44ch}
   form.quick{max-width:46rem}
-  .hero .rw{margin:0;padding:1.1rem 18px 1.4rem;background:linear-gradient(180deg,rgba(15,26,55,.88),var(--navy));border-top:1px solid rgba(255,255,255,.1)}
+  .hero .rw{position:relative;right:auto;top:auto;width:auto;margin:0;padding:1.1rem 18px 1.4rem;background:linear-gradient(180deg,rgba(15,26,55,.88),var(--navy));border-top:1px solid rgba(255,255,255,.1)}
+  .hero .rw-h{text-align:left}
+  .hero .rw-row{height:auto;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .hero .rw-row:hover::before{display:none}
+  .hero .rw-c,.hero .rw-c:nth-child(n),.hero .rw-row:hover .rw-c:nth-child(n){position:relative;inset:auto;flex:0 0 260px;max-width:260px;transform:none!important;scroll-snap-align:start;pointer-events:auto}
+  .hero .rw-c::after{display:none}
+  .hero .rw-c img{height:140px}
 }
 @media(min-width:1160px){
   .hero{display:flex;flex-direction:column;min-height:min(calc(100vh - var(--bar) - 56px),52rem)}
@@ -424,6 +441,7 @@ body.sb{padding-bottom:0}
 .mbar .r2btns .mbar-vcf{margin-right:0}
 .mbar .mbar-vcf:hover,.mbar .mbar-vcf:focus-visible{border-color:var(--orange);color:#fff}
 @media(max-width:410px){.mbar .mbar-vcf{padding:0 .65rem;font-size:.82rem}.mbar .btn{padding:.7rem .95rem;font-size:.9rem}}
+@media(max-width:380px){.mbar{padding-inline:10px;gap:.35rem}.mbar>div{min-width:0}.mbar b{font-size:.94rem;white-space:nowrap}.mbar small{font-size:.7rem;white-space:nowrap}.mbar .r2btns{gap:.35rem}.mbar .mbar-vcf{padding:0 .5rem;font-size:.76rem}.mbar .btn{padding:.6rem .72rem;font-size:.82rem}}
 
 /* Dual-Track Commercial Funnel & Guided 4-Step Job-Ticket RFQ (Wave 14A) */
 .dt-bar{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
@@ -510,3 +528,179 @@ h2 em,.ss-head h2 em{color:var(--acc)}
 /* Cookie bar spacing (matches sub.css) */
 section.mc-bar h2#mcH { margin-bottom: 6px !important; line-height: 1.25 !important; }
 section.mc-bar a.mc-pol { min-height: 0 !important; padding: 2px 0 !important; display: inline !important; }
+
+
+/* ---------- Round 2/3 polish: heading hierarchy parity, single-line client strip, offline fallback, phone sectors toggle ---------- */
+.dp-cols h3{margin:0 0 .4rem;font:700 .9rem/1.2 var(--f-body,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--navy2,#2e4476)}
+.lyexp h3{margin:1.1rem 0 .4rem;font:600 .9rem/1.2 var(--f-body,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--navy2,#2e4476)}
+html[data-look=dark] .dp-cols h3,html[data-look=dark] .lyexp h3{color:#f2f5fb!important}
+
+/* Keep all 8 items in .clients on one clean horizontal line from 1130px to 1366px+ (no orphan Hanson wrap) */
+@media(min-width:1130px){
+  .clients .wrap{flex-wrap:nowrap;gap:.5rem clamp(.6rem,1vw,1.3rem);justify-content:space-between;font-size:clamp(.82rem,.87vw,.93rem);white-space:nowrap}
+  .clients small{font-size:clamp(.76rem,.8vw,.84rem)!important}
+}
+
+/* Keep phone Quick Quote dropdowns >= 44px touch targets while preserving live layout */
+@media(max-width:720px){
+  form.quick select{min-height:44px!important}
+}
+
+/* Tidy hero poster, subpage hero, subpage body & Recent Work card thumbnail fallback if an image ever fails to decode offline */
+.hero img.poster.poster-off,.sb-hero img.poster-off,.sb-hpic img.poster-off,.sb-sec img.poster-off{opacity:0;visibility:hidden}
+.sb-sec picture:has(img.poster-off){background:url(brand/logo-mark.png) center/68px auto no-repeat,linear-gradient(135deg,#18284c 0%,#243b6b 100%);border-radius:var(--r)}
+.hero .rw-c.rw-off img.poster-off{display:none}
+.hero .rw-c.rw-off::before{
+  content:"";display:block;width:100%;height:170px;border-radius:9px;
+  background:url(brand/logo-mark.png) center/76px auto no-repeat,linear-gradient(135deg,#18284c 0%,#243b6b 100%);
+  border-bottom:3px solid var(--orange)
+}
+@media(max-width:1159px){
+  .hero .rw-c.rw-off::before{height:140px}
+}
+
+/* Honest offline fallback notice banner when an unvisited route falls back to cached home */
+.off-note{background:#18284c;color:#edf2fc;border-bottom:2px solid var(--orange);font:500 .9rem/1.4 var(--f-body,sans-serif)}
+.off-note .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding-block:.6rem}
+.off-note p{margin:0;flex:1 1 16rem}
+.off-note b,.off-note a{color:#ffb06a;font-weight:700}
+.off-note button{min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 .86rem/1 var(--f-body,sans-serif);cursor:pointer}
+
+/* Phone-only 14 sectors toggle (<=640px) & gentle vertical spacing tidy; all 14 show without JS, >640px, and in print */
+.sec-more{display:none}
+@media screen and (max-width:640px){
+  :root{--sec:clamp(2rem,4.6vw,2.6rem)}
+  #hub>.wrap{gap:2rem}
+  .head{margin-bottom:1.15rem}
+  #hub .hb-sec .sb-grid.sec-trim>:nth-child(n+7){display:none}
+  #hub .hb-sec .sec-more{
+    display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+    width:100%;min-height:48px!important;margin-top:.85rem;padding:.7rem 1.15rem;
+    border-radius:999px;border:1.5px solid var(--navy);background:var(--card,#fff);color:var(--navy);
+    font:700 .98rem/1.2 var(--f-body,sans-serif);cursor:pointer;box-shadow:var(--lift)
+  }
+  #hub .hb-sec .sec-more:hover{border-color:var(--orange);background:#fff7ef}
+  #hub .hb-sec .sec-more:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+  html[data-look=dark] #hub .hb-sec .sec-more{background:#14224a;color:#fff;border-color:rgba(255,255,255,.42);box-shadow:none}
+  html[data-look=dark] #hub .hb-sec .sec-more:hover{background:#1d3066;border-color:var(--orange)}
+}
+@media print{
+  #hub .hb-sec .sb-grid.sec-trim>:nth-child(n+7){display:flex!important}
+  #hub .hb-sec .sec-more,.mbar{display:none!important}
+}
+/* ---------- Final version, December 2026: reading, touch, contrast, blanks, dark inner pages, print ---------- */
+/* arrows never touch the words before them */
+:is(.more,.sb-more){gap:.4ch;display:inline-flex;align-items:center}
+/* every control is at least 44px */
+:is(.btn,.rfq-chip,.chips button,.branch .acts>*,.svc .more,.sb-more,.enq-btn,.ly-map button,.dp-tools button){min-height:44px!important}
+form.quick select{min-height:44px!important}
+form.book :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select){min-height:46px;font-size:1rem}
+form.book textarea{font-size:1rem}
+form.book .chk{min-height:44px;align-items:center}
+form.book .chk input{flex:none;width:22px;height:22px;min-height:0}
+.sb-crumb a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+footer li a{display:inline-block;padding-block:3px}
+.sq .back{min-height:44px!important}
+.phone,.sum a.big,.contact .sum>a{display:inline-flex;align-items:center;min-height:44px}
+/* labels and tags large enough to read */
+:is(.eyebrow,.tag,.kv,.dt-tag,.item .st){font-size:max(12px,.76rem)}
+.branch .hq{font-size:.8rem}
+.dp-card .n{color:#a34a06}
+.stfacts span i{color:#a34a06!important}
+/* the numbers are complete and solid from the first moment: no fade, no counting */
+.facts b,.facts b i{animation:none!important;opacity:1!important;filter:none!important;-webkit-text-fill-color:currentColor}
+.facts b{color:#fff!important}
+.facts b i{color:var(--orange)!important}
+/* small labels that sit on a photo get their own dark pill */
+.svc .pic .on-pic,.cap .lead .eyebrow{padding:.4rem .7rem;border-radius:999px;background:rgba(15,26,55,.86);color:#ffb070!important;width:max-content;max-width:calc(100% - 2rem)}
+.flagmore{display:flex;justify-content:center;text-align:center;max-width:none}
+.flagmore a{display:inline-flex;align-items:center;min-height:44px}
+/* a picture that is still on its way, or never arrives, shows Mega navy and the mark: never a white hole */
+:is(.sb-tile .tp,.sb-pic,.sb-door,.stcard,.svc .pic,.sphoto,.tile picture,.step picture,.cap .lead,.mosaic>*,.gallery figure,.careers>div>picture,.stintro picture,.sb-hpic){background-color:#22335f}
+:is(.sb-tile .tp,.sb-pic,.svc .pic,.sphoto,.tile picture,.mosaic>*,.gallery figure){background-image:url(brand/logo-mark.png);background-position:center;background-repeat:no-repeat;background-size:min(56px,45%) auto}
+.hero .rw-c img{background:#22335f}
+main img.poster-off{opacity:0!important}
+.pg-h1{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pg-h1[hidden]{display:none}
+/* tablets: no card left alone on its own row, and a footer that uses the width */
+@media(min-width:641px) and (max-width:999px){
+  .facts .wrap{grid-template-columns:repeat(5,minmax(0,1fr))!important;column-gap:.8rem!important}
+  .facts .wrap>div{grid-column:auto!important;padding-inline:0!important;border:0!important}
+  .facts b{font-size:1.9rem;white-space:nowrap}
+  .rc-grid{grid-template-columns:1fr 1fr}
+  .lycharts:not(.two)>:nth-child(3):last-child{grid-column:1/-1}
+  .lycharts:not(.two)>:nth-child(3):last-child svg{display:block;width:100%;max-width:22rem}
+  footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) max-content!important;gap:1.6rem 1.2rem}
+  footer .wrap>div:first-child,footer .wrap>.legal,footer .wrap>div:nth-child(n+6){grid-column:1/-1}
+  footer li a{font-size:.95rem}
+}
+/* proof strip: one line on wide screens */
+@media(min-width:1130px){.sb-proof ul{flex-wrap:nowrap;gap:.4rem 1rem}.sb-proof li{font-size:clamp(.86rem,1.13vw,1rem);white-space:nowrap}}
+@media(max-width:600px){
+  /* quote steps: four equal steps, all words visible */
+  .rfq-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;overflow:visible}
+  .rfq-steps span{flex-direction:column;gap:.25rem;padding:.4rem .15rem;font-size:.76rem;text-align:center;white-space:normal}
+  .rfq-steps span b{width:20px;height:20px;font-size:.75rem}
+  .rfq-chip{font-size:.86rem}
+  .rfq-wiz{gap:.8rem}.rfq-blk{gap:.4rem}
+  footer li a{padding-block:6px}
+  .rfq-q{font-size:.95rem}
+  .rfq-q span,form.book label .opt,.rfq-proto{font-size:.8rem}
+  form.book label{font-size:.86rem;align-content:end}
+  form.book .chk{font-size:.86rem!important}
+}
+/* state pages on phones: one chart per row, so its labels can be read */
+@media(max-width:640px){.lycharts.two{grid-template-columns:1fr}}
+/* long headings on the narrowest phones */
+@media(max-width:380px){
+  .sb-hero h1,.hero h1{font-size:clamp(1.55rem,8.4vw,2rem);overflow-wrap:break-word;hyphens:manual}
+  main .btn{white-space:normal;text-align:center;line-height:1.2;max-width:100%}
+}
+/* dark look: the visitor's choice now follows them onto the inner pages, and every word stays readable */
+html[data-look=dark]{color-scheme:dark;--navy2:#c9d6f2;--acc:#fa842d}
+html.sbd{--bg:#0b1430;--surface:#0f1b3a;--card:#14224a;--ink:#e6ebf5;--muted:#a9b3c9;--line:#26365e}
+html.sbd body{background:#0b1430;color:#e6ebf5}
+html[data-look=dark] main :is(h2,h3,h4,.big,dt,dd,.dp-proof b,.dp-acc summary,.lyexp summary,.qa summary,.tile b,.stat b,.sb-tile b,.sb-pc b,.sb-team b,.sb-team summary,.stfacts span,.rfq-q,.rfq-steps span,.rfq-chip,.rfq-proto :is(strong,a,code),.branch .acts>*,.dp-tools button,.chips button){color:#f2f5fb!important}
+html[data-look=dark] main h2 em{color:var(--orange)!important}
+html[data-look=dark] main :is(.eyebrow,.dp-card .n,.branch .st,.stfacts span i,.item .st){color:#ffb070!important}
+html[data-look=dark] main :is(.sb-tile .tx small,.rc small,.cp small,.branch .hrs){color:#b3bdd4!important}
+html[data-look=dark] main .rc.rc-em :is(small,b,span),html[data-look=dark] main .chips button:is([aria-pressed=true],.on),html[data-look=dark] main .branch .acts>.call{color:#1a1206!important}
+html[data-look=dark] main .chips.light button[aria-pressed=true]{background:var(--orange)!important;border-color:var(--orange)!important}
+html[data-look=dark] main :is(.rfq-steps span.on,.rfq-chip:hover){background:#2e4476;border-color:#5a76b4}
+html[data-look=dark] main .rfq-steps span b{background:#26365e;color:#fff}
+html[data-look=dark] main .rfq-steps span.on b{background:#fa842d;color:#1a1206}
+html[data-look=dark] main .btn.line{color:#f2f5fb}
+@media(max-width:999px){html[data-look=dark] main .sum{background:linear-gradient(160deg,#18284c,#2e4476)}}
+html[data-look=dark] main .sum .eyebrow{color:var(--orange)!important}
+html[data-look=dark] :is(.btn.navy,.dt-rfq .btn){background:#2e4476;color:#fff}
+html[data-look=dark] .btn.navy:hover{background:#3a558f}
+html[data-look=dark] .rfq-chip[aria-pressed=true]{background:#2e4476;border-color:#fa842d}
+html[data-look=dark] main .enq-now{color:#ffb4a8}
+html[data-look=dark] main .enq-said{color:#7fdca0}
+/* white boxes stay white, so their words stay dark */
+html[data-look=dark] form.quick :is(select,option){background-color:#fff;color:#18284c}
+html[data-look=dark] .rfq-urg,html[data-look=dark] .rfq-urg a{color:#632a00}
+/* dark look, "Report a fault" screen: the 000 warning stays a cream box with dark words, the form is dark with light words */
+html[data-look=dark] .fault .fault-safe,html[data-look=dark] .fault .fault-safe b{color:#2b1a05}
+html[data-look=dark] .fault .fstep{background:#14224a;box-shadow:none}
+html[data-look=dark] .fault .fstep legend{color:#f2f5fb}
+html[data-look=dark] .fault .fstep legend i{background:#fa842d;color:#1a1206}
+html[data-look=dark] .fault .furg span{border-color:#3a4c7c}
+html[data-look=dark] .fault .furg small{color:#c3cde3}
+html[data-look=dark] .fault .furg input:checked+span{background:#2e4476;border-color:#8fa6d8}
+html[data-look=dark] .fault .furg input:checked+span.u-now{background:#54202a;border-color:#ff8a7a}
+html[data-look=dark] .fault .fphoto{border-color:#5a76b4}
+html[data-look=dark] .fault .fgps{background:#0f1b3a}
+html[data-look=dark] .fault .fgps.ok{color:#7fdca0;border-color:#7fdca0}
+html[data-look=dark] .fault .fnote.ok{color:#7fdca0}
+html[data-look=dark] .fault :is(input[type=text],input[type=tel],textarea){background:#0f1b3a;color:#e6ebf5;border-color:#5a76b4}
+html[data-look=dark] .fault :is(input,textarea)::placeholder{color:#a9b3c9;opacity:1}
+/* paper: every card prints, nothing is cut at the edge of a swipe row */
+@media print{
+  .rw-row,.stcards,.svcs,.dp-grid,#sectors .dp-grid,.cap .grid,.steps,.stories,.branches,.rc-grid,.cp-grid,.clients .wrap{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;margin-inline:0!important;padding-inline:0!important;gap:10px!important;columns:auto!important}
+  :is(.rw-row,.stcards,.svcs,.dp-grid,.cap .grid,.steps,.stories,.branches,.rc-grid,.cp-grid)>*{flex:1 1 44%!important;width:auto!important;max-width:100%!important;min-width:0!important;break-inside:avoid}
+  .skiplink,.swipehint,.heroplay,.vpause,.m-btn,section.mc-bar,.off-note{display:none!important}
+  header.top{position:static!important}
+  #listOut .item,#askOut details{break-inside:avoid}
+}
+@media(max-width:999px){html[data-look=dark] .svc.call{background-image:linear-gradient(150deg,#18284c 0%,#2e4476 100%)}}
